@@ -54,10 +54,15 @@ for m in macros:
     emoji = re.findall('[\U0001F000-\U0001FAFF☀-➿⬀-⯿️]', t)
     ok(not emoji, 'эмодзи нет' + (f': {emoji}' if emoji else ''))
     for word, pat in [('localStorage/sessionStorage', r'localStorage|sessionStorage'), ('position:fixed', r'position:\s*fixed'),
-                      ('100vh', r'100vh'), ('@import/url()', r'@import|url\('), ('<html>/<head>/<body>', r'<(html|head|body)\b'),
+                      ('100vh', r'100vh'), ('@import и url() в CSS', r'@import|url\((?!"\'\+BG_LQIP)'), ('<html>/<head>/<body>', r'<(html|head|body)\b'),
                       ('text-shadow (кроме сброса)', r'text-shadow:(?!none)'), ('градиентный текст', r'background-clip:\s*text'),
-                      ('<img>', r'<img\b')]:
+                      ]:
         ok(not re.search(pat, t), f'нет {word}')
+    imgs = re.findall(r'<img\b[^>]*>', t)
+    ok(len(imgs) == 1 and 'alt=""' in imgs[0] and 'src=' not in imgs[0], 'единственный <img> — фон шапки, alt="", адрес вложения строит скрипт')
+    ok(re.search(r"var BG_FILE='chempionat-bg\.jpg'", t) and re.search(r"var BG_LQIP='data:image/jpeg;base64,", t), 'константы BG_FILE и BG_LQIP в настройках')
+    lq = len(re.search(r"var BG_LQIP='([^']*)'", t).group(1))
+    ok(lq < 1024, f'заглушка BG_LQIP {lq} Б (< 1 КБ); фото в макрос не встроено')
     css = re.search(r'<style>(.*?)</style>', t, re.S).group(1)
     sels = re.findall(r'(?:^|})([^{}@]+)\{', css)
     glob = [s for s in sels for x in s.split(',') if x.strip() and not x.strip().startswith('.cgl') and not re.match(r'^(from|to|[\d.]+%)$', x.strip())]
@@ -74,12 +79,9 @@ pairs = [
     ('ink-3 на surface', '#5E7784', W), ('ink на petrol-100 (активный пункт)', '#0E2A33', P100), ('ink на petrol-50', '#0E2A33', P50),
     ('petrol-700 на surface (номер шага, hover ссылки)', '#12626F', W), ('petrol-700 на ground (номер шага)', '#12626F', G),
     ('petrol-900 на surface (стартовый номер)', D, W),
-    ('белый на petrol-900 (шапка, кнопка)', W, D), ('#C6DCE0 на petrol-900', '#C6DCE0', D),
-    ('#C6DCE0 на ячейке таймера (6% белого)', '#C6DCE0', blend(W, .06, D)),
-    # свечение под текстом: не плотнее 45% petrol-500 (замер в tools/check_golosovanie.js)
-    ('#C6DCE0 поверх свечения (≤ 45%)', '#C6DCE0', blend('#22949A', .45, D)),
-    ('#C6DCE0 в ячейке таймера поверх свечения (≤ 30%)', '#C6DCE0', blend(W, .06, blend('#22949A', .30, D))),
-    ('белый поверх свечения (центр, 55%)', W, blend('#22949A', .55, D)),
+    ('белый на petrol-900 (активная вкладка, кнопка)', W, D),
+    # шапка: текст поверх фото проверяется по пикселям в tools/check_golosovanie.js; здесь — заглушка без фото
+    ('белый на заглушке #041A1F', W, '#041A1F'), ('#D3E4E8 на заглушке #041A1F', '#D3E4E8', '#041A1F'),
     ('белый на petrol-800 (hover кнопки)', W, '#0E4D5B'),
     ('petrol-900 на белом (кнопка на шапке)', D, W), ('petrol-900 на petrol-100 (hover кнопки)', D, P100),
     ('success на success-bg', '#17704A', '#E3F4EC'), ('success на surface (галочка шкалы)', '#17704A', W),
