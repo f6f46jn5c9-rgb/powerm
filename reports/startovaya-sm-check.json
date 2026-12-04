@@ -1,0 +1,495 @@
+{
+ "widths": {
+  "400": {
+   "consoleErrors": [],
+   "cta": 3,
+   "groups": [
+    3,
+    3
+   ],
+   "catCols": 2,
+   "newRows": 6,
+   "newChips": 2,
+   "overflowX": false,
+   "fs": "17px",
+   "clipped": [],
+   "contrast": [
+    {
+     "sel": ".lg-hero__title",
+     "label": "База успешных практик",
+     "text": "#FFFFFF",
+     "bg": "rgb(16,49,58)",
+     "ratio": 13.79
+    },
+    {
+     "sel": ".lg-hero__acc",
+     "label": "успешных",
+     "text": "#86CFC8",
+     "bg": "rgb(16,49,58)",
+     "ratio": 7.73
+    },
+    {
+     "sel": ".lg-cta__btn--main:not(.lg-cta__btn--berry) .lg-cta__t",
+     "label": "Поделиться практикой",
+     "text": "#FFFFFF",
+     "bg": "rgb(17,93,106)",
+     "ratio": 7.51
+    },
+    {
+     "sel": ".lg-cta__btn--main:not(.lg-cta__btn--berry) .lg-cta__h",
+     "label": "Расскажите коллегам о своём опыте",
+     "text": "#F0F8F7",
+     "bg": "rgb(37,120,129)",
+     "ratio": 4.77
+    },
+    {
+     "sel": ".lg-cta__btn--berry .lg-cta__t",
+     "label": "Чемпионат лучших практик",
+     "text": "#FFFFFF",
+     "bg": "rgb(182,50,94)",
+     "ratio": 5.82
+    },
+    {
+     "sel": ".lg-cta__btn--berry .lg-cta__h",
+     "label": "Голосование 2026",
+     "text": "#FBE3EC",
+     "bg": "rgb(174,46,89)",
+     "ratio": 5.19
+    },
+    {
+     "sel": ".lg-cat__name",
+     "label": "Бизнес-система СМ",
+     "text": "#FFFFFF",
+     "bg": "rgb(42,124,128)",
+     "ratio": 4.89
+    },
+    {
+     "sel": ".lg-cat__name",
+     "label": "Производство",
+     "text": "#FFFFFF",
+     "bg": "rgb(16,95,104)",
+     "ratio": 7.35
+    },
+    {
+     "sel": ".lg-cat__name",
+     "label": "Инжиниринг",
+     "text": "#FFFFFF",
+     "bg": "rgb(48,124,131)",
+     "ratio": 4.84
+    },
+    {
+     "sel": ".lg-cat__name",
+     "label": "Сбыт и сервис",
+     "text": "#FFFFFF",
+     "bg": "rgb(29,98,107)",
+     "ratio": 6.97
+    },
+    {
+     "sel": ".lg-cat__name",
+     "label": "Цифровой инструментарий",
+     "text": "#FFFFFF",
+     "bg": "rgb(16,118,127)",
+     "ratio": 5.36
+    },
+    {
+     "sel": ".lg-cat__name",
+     "label": "IT",
+     "text": "#FFFFFF",
+     "bg": "rgb(46,104,121)",
+     "ratio": 6.23
+    },
+    {
+     "sel": ".lg-cat__name",
+     "label": "HR",
+     "text": "#FFFFFF",
+     "bg": "rgb(46,74,100)",
+     "ratio": 9.21
+    },
+    {
+     "sel": ".lg-cat__name",
+     "label": "Охрана труда",
+     "text": "#FFFFFF",
+     "bg": "rgb(50,75,98)",
+     "ratio": 9.06
+    },
+    {
+     "sel": ".lg-cat__name",
+     "label": "Внешние практики",
+     "text": "#FFFFFF",
+     "bg": "rgb(51,71,109)",
+     "ratio": 9.28
+    },
+    {
+     "sel": ".lg-cat__name",
+     "label": "Закупки",
+     "text": "#FFFFFF",
+     "bg": "rgb(38,69,89)",
+     "ratio": 10.11
+    },
+    {
+     "sel": ".lg-cat__note",
+     "label": "Цифровизация и автоматизация",
+     "text": "#FFFFFF",
+     "bg": "rgb(42,87,100)",
+     "ratio": 7.94
+    },
+    {
+     "sel": ".lg-new__chip",
+     "label": "Новое",
+     "text": "#FFFFFF",
+     "bg": "rgb(22,117,128)",
+     "ratio": 5.4
+    },
+    {
+     "sel": ".lg-new__chip",
+     "label": "Новое",
+     "text": "#FFFFFF",
+     "bg": "rgb(22,117,128)",
+     "ratio": 5.4
+    }
+   ]
+  },
+  "860": {
+   "consoleErrors": [],
+   "cta": 1,
+   "groups": [
+    2,
+    2
+   ],
+   "catCols": 3,
+   "newRows": 6,
+   "newChips": 2,
+   "overflowX": false,
+   "fs": "17px",
+   "clipped": [],
+   "hero": {
+    "lettersTop": 291.3,
+    "lettersBottom": 327.2,
+    "textTop": 291,
+    "textBottom": 328,
+    "dTop": -0.3,
+    "dBottom": 0.8
+   },
+   "contrast": [
+    {
+     "sel": ".lg-hero__title",
+     "label": "База успешных практик",
+     "text": "#FFFFFF",
+     "bg": "rgb(19,54,63)",
+     "ratio": 12.91
+    },
+    {
+     "sel": ".lg-hero__acc",
+     "label": "успешных",
+     "text": "#86CFC8",
+     "bg": "rgb(19,54,63)",
+     "ratio": 7.24
+    },
+    {
+     "sel": ".lg-cta__btn--main:not(.lg-cta__btn--berry) .lg-cta__t",
+     "label": "Поделиться практикой",
+     "text": "#FFFFFF",
+     "bg": "rgb(34,107,117)",
+     "ratio": 6.13
+    },
+    {
+     "sel": ".lg-cta__btn--main:not(.lg-cta__btn--berry) .lg-cta__h",
+     "label": "Расскажите коллегам о своём опыте",
+     "text": "#F0F8F7",
+     "bg": "rgb(36,116,126)",
+     "ratio": 5.03
+    },
+    {
+     "sel": ".lg-cta__btn--berry .lg-cta__t",
+     "label": "Чемпионат лучших практик",
+     "text": "#FFFFFF",
+     "bg": "rgb(167,43,85)",
+     "ratio": 6.73
+    },
+    {
+     "sel": ".lg-cta__btn--berry .lg-cta__h",
+     "label": "Голосование 2026",
+     "text": "#FBE3EC",
+     "bg": "rgb(149,34,75)",
+     "ratio": 6.63
+    },
+    {
+     "sel": ".lg-cat__name",
+     "label": "Бизнес-система СМ",
+     "text": "#FFFFFF",
+     "bg": "rgb(42,129,133)",
+     "ratio": 4.59
+    },
+    {
+     "sel": ".lg-cat__name",
+     "label": "Производство",
+     "text": "#FFFFFF",
+     "bg": "rgb(12,98,106)",
+     "ratio": 7.07
+    },
+    {
+     "sel": ".lg-cat__name",
+     "label": "Инжиниринг",
+     "text": "#FFFFFF",
+     "bg": "rgb(52,129,134)",
+     "ratio": 4.54
+    },
+    {
+     "sel": ".lg-cat__name",
+     "label": "Сбыт и сервис",
+     "text": "#FFFFFF",
+     "bg": "rgb(27,102,110)",
+     "ratio": 6.62
+    },
+    {
+     "sel": ".lg-cat__name",
+     "label": "Цифровой инструментарий",
+     "text": "#FFFFFF",
+     "bg": "rgb(11,105,113)",
+     "ratio": 6.42
+    },
+    {
+     "sel": ".lg-cat__name",
+     "label": "IT",
+     "text": "#FFFFFF",
+     "bg": "rgb(43,105,122)",
+     "ratio": 6.17
+    },
+    {
+     "sel": ".lg-cat__name",
+     "label": "HR",
+     "text": "#FFFFFF",
+     "bg": "rgb(46,76,105)",
+     "ratio": 8.92
+    },
+    {
+     "sel": ".lg-cat__name",
+     "label": "Охрана труда",
+     "text": "#FFFFFF",
+     "bg": "rgb(49,77,105)",
+     "ratio": 8.76
+    },
+    {
+     "sel": ".lg-cat__name",
+     "label": "Внешние практики",
+     "text": "#FFFFFF",
+     "bg": "rgb(52,73,115)",
+     "ratio": 8.95
+    },
+    {
+     "sel": ".lg-cat__name",
+     "label": "Закупки",
+     "text": "#FFFFFF",
+     "bg": "rgb(37,72,94)",
+     "ratio": 9.69
+    },
+    {
+     "sel": ".lg-cat__note",
+     "label": "Цифровизация и автоматизация",
+     "text": "#FFFFFF",
+     "bg": "rgb(38,88,103)",
+     "ratio": 7.85
+    },
+    {
+     "sel": ".lg-new__chip",
+     "label": "Новое",
+     "text": "#FFFFFF",
+     "bg": "rgb(22,117,128)",
+     "ratio": 5.4
+    },
+    {
+     "sel": ".lg-new__chip",
+     "label": "Новое",
+     "text": "#FFFFFF",
+     "bg": "rgb(22,117,128)",
+     "ratio": 5.4
+    }
+   ]
+  },
+  "1100": {
+   "consoleErrors": [],
+   "cta": 1,
+   "groups": [
+    1,
+    1
+   ],
+   "catCols": 6,
+   "newRows": 6,
+   "newChips": 2,
+   "overflowX": false,
+   "fs": "16px",
+   "clipped": [],
+   "hero": {
+    "lettersTop": 314.8,
+    "lettersBottom": 360.8,
+    "textTop": 314,
+    "textBottom": 362,
+    "dTop": -0.8,
+    "dBottom": 1.3
+   },
+   "contrast": [
+    {
+     "sel": ".lg-hero__title",
+     "label": "База успешных практик",
+     "text": "#FFFFFF",
+     "bg": "rgb(21,55,65)",
+     "ratio": 12.69
+    },
+    {
+     "sel": ".lg-hero__acc",
+     "label": "успешных",
+     "text": "#86CFC8",
+     "bg": "rgb(21,55,65)",
+     "ratio": 7.11
+    },
+    {
+     "sel": ".lg-cta__btn--main:not(.lg-cta__btn--berry) .lg-cta__t",
+     "label": "Поделиться практикой",
+     "text": "#FFFFFF",
+     "bg": "rgb(43,119,128)",
+     "ratio": 5.18
+    },
+    {
+     "sel": ".lg-cta__btn--main:not(.lg-cta__btn--berry) .lg-cta__h",
+     "label": "Расскажите коллегам о своём опыте",
+     "text": "#F0F8F7",
+     "bg": "rgb(41,122,130)",
+     "ratio": 4.64
+    },
+    {
+     "sel": ".lg-cta__btn--berry .lg-cta__t",
+     "label": "Чемпионат лучших практик",
+     "text": "#FFFFFF",
+     "bg": "rgb(178,48,91)",
+     "ratio": 6.06
+    },
+    {
+     "sel": ".lg-cta__btn--berry .lg-cta__h",
+     "label": "Голосование 2026",
+     "text": "#FBE3EC",
+     "bg": "rgb(162,40,82)",
+     "ratio": 5.84
+    },
+    {
+     "sel": ".lg-cat__name",
+     "label": "Бизнес-система СМ",
+     "text": "#FFFFFF",
+     "bg": "rgb(36,119,125)",
+     "ratio": 5.24
+    },
+    {
+     "sel": ".lg-cat__name",
+     "label": "Производство",
+     "text": "#FFFFFF",
+     "bg": "rgb(9,84,95)",
+     "ratio": 8.59
+    },
+    {
+     "sel": ".lg-cat__name",
+     "label": "Инжиниринг",
+     "text": "#FFFFFF",
+     "bg": "rgb(36,114,122)",
+     "ratio": 5.58
+    },
+    {
+     "sel": ".lg-cat__name",
+     "label": "Сбыт и сервис",
+     "text": "#FFFFFF",
+     "bg": "rgb(21,87,98)",
+     "ratio": 8.17
+    },
+    {
+     "sel": ".lg-cat__name",
+     "label": "Цифровой инструментарий",
+     "text": "#FFFFFF",
+     "bg": "rgb(9,106,117)",
+     "ratio": 6.31
+    },
+    {
+     "sel": ".lg-cat__name",
+     "label": "IT",
+     "text": "#FFFFFF",
+     "bg": "rgb(41,96,113)",
+     "ratio": 6.99
+    },
+    {
+     "sel": ".lg-cat__name",
+     "label": "HR",
+     "text": "#FFFFFF",
+     "bg": "rgb(37,63,88)",
+     "ratio": 10.88
+    },
+    {
+     "sel": ".lg-cat__name",
+     "label": "Охрана труда",
+     "text": "#FFFFFF",
+     "bg": "rgb(40,63,87)",
+     "ratio": 10.83
+    },
+    {
+     "sel": ".lg-cat__name",
+     "label": "Внешние практики",
+     "text": "#FFFFFF",
+     "bg": "rgb(52,72,114)",
+     "ratio": 9.07
+    },
+    {
+     "sel": ".lg-cat__name",
+     "label": "Закупки",
+     "text": "#FFFFFF",
+     "bg": "rgb(30,58,78)",
+     "ratio": 11.86
+    },
+    {
+     "sel": ".lg-cat__note",
+     "label": "Цифровизация и автоматизация",
+     "text": "#FFFFFF",
+     "bg": "rgb(34,78,91)",
+     "ratio": 9.1
+    },
+    {
+     "sel": ".lg-new__chip",
+     "label": "Новое",
+     "text": "#FFFFFF",
+     "bg": "rgb(22,117,128)",
+     "ratio": 5.4
+    },
+    {
+     "sel": ".lg-new__chip",
+     "label": "Новое",
+     "text": "#FFFFFF",
+     "bg": "rgb(22,117,128)",
+     "ratio": 5.4
+    }
+   ],
+   "chips": {
+    "hit": {
+     "chips": [
+      "lg-cat__chip",
+      "lg-cat__chip"
+     ],
+     "tileBottom": "lg-cat__main"
+    },
+    "opened": [
+     "259457050/БССМ+Управление+проектами",
+     "373686311/БССМ+Устойчивость+изменений",
+     "444434433/Бизнес-система.+Силовые+машины"
+    ],
+    "shiftedAfterClick": 0
+   }
+  }
+ },
+ "ok": true,
+ "rest_fail": {
+  "empty": true,
+  "btn": true,
+  "diag": "Диагностика: запрос вернул ошибку 500.Адрес запроса: /rest/api/content/search?cql=ancestor=161546386 AND label=\"силовые_машины\" AND type=page AND space=\"BSS\" ORDER BY created DESC&limit=6&expand=history",
+  "consoleErrors": []
+ },
+ "rest_empty": {
+  "empty": true,
+  "btn": true,
+  "diag": "Диагностика: практик не найдено (под страницей 161546386 нет страниц с меткой «силовые_машины» или нет доступа к ним).Адрес запроса: /rest/api/content/search?cql=ancestor=161546386 AND label=\"силовые_машины\" AND type=page AND space=\"BSS\" ORDER BY created DESC&limit=6&expand=history",
+  "consoleErrors": []
+ }
+}

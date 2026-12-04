@@ -1,0 +1,236 @@
+{
+ "sizes": {
+  "01_shapka": 27963,
+  "02_knopki": 6353,
+  "03_katalog": 14217,
+  "04_novye-praktiki": 15406,
+  "05_kuratory": 16736
+ },
+ "external_urls": [],
+ "emoji": [],
+ "gradient_text": [],
+ "pairs": [
+  {
+   "text": "#0E2A33",
+   "bg": "#FFFFFF",
+   "ratio": 15.03,
+   "where": "ink: заголовки, названия на белом",
+   "ok": true,
+   "info": false
+  },
+  {
+   "text": "#0E2A33",
+   "bg": "#F0F8F7",
+   "ratio": 13.93,
+   "where": "ink на p50 (край градиента карточек)",
+   "ok": true,
+   "info": false
+  },
+  {
+   "text": "#46616C",
+   "bg": "#FFFFFF",
+   "ratio": 6.59,
+   "where": "ink-2: подписи на белом",
+   "ok": true,
+   "info": false
+  },
+  {
+   "text": "#46616C",
+   "bg": "#F0F8F7",
+   "ratio": 6.11,
+   "where": "ink-2 на p50 (светлая кнопка, кураторы)",
+   "ok": true,
+   "info": false
+  },
+  {
+   "text": "#5E7784",
+   "bg": "#FFFFFF",
+   "ratio": 4.72,
+   "where": "ink-3: даты, диагностика на белом",
+   "ok": true,
+   "info": false
+  },
+  {
+   "text": "#46616C",
+   "bg": "#F0F8F7",
+   "ratio": 6.11,
+   "where": "ink-2: даты в карточке новых практик (p50 -> белый)",
+   "ok": true,
+   "info": false
+  },
+  {
+   "text": "#12626F",
+   "bg": "#FFFFFF",
+   "ratio": 6.99,
+   "where": "p700: ссылки, e-mail, номера",
+   "ok": true,
+   "info": false
+  },
+  {
+   "text": "#12626F",
+   "bg": "#F0F8F7",
+   "ratio": 6.49,
+   "where": "p700 на p50",
+   "ok": true,
+   "info": false
+  },
+  {
+   "text": "#12626F",
+   "bg": "#DFF2EF",
+   "ratio": 6.02,
+   "where": "p700: номер в метке (p100)",
+   "ok": true,
+   "info": false
+  },
+  {
+   "text": "#FFFFFF",
+   "bg": "#12626F",
+   "ratio": 6.99,
+   "where": "белый на p700 («Все практики →», конец метки «Новое»)",
+   "ok": true,
+   "info": false
+  },
+  {
+   "text": "#FFFFFF",
+   "bg": "#177A84",
+   "ratio": 5.06,
+   "where": "белый на p600 (самая светлая точка: кнопка «Поделиться», начало «Новое»)",
+   "ok": true,
+   "info": false
+  },
+  {
+   "text": "#F0F8F7",
+   "bg": "#177A84",
+   "ratio": 4.69,
+   "where": "подпись кнопки «Поделиться» на p600",
+   "ok": true,
+   "info": false
+  },
+  {
+   "text": "#FFFFFF",
+   "bg": "#d6406f",
+   "ratio": 4.35,
+   "where": "справочно: угол ягодного градиента, текст там не стоит (см. замер)",
+   "ok": true,
+   "info": true
+  },
+  {
+   "text": "#FBE3EC",
+   "bg": "#d6406f",
+   "ratio": 3.59,
+   "where": "справочно: угол ягодного градиента, текст там не стоит (см. замер)",
+   "ok": true,
+   "info": true
+  },
+  {
+   "text": "#4A5560",
+   "bg": "#E3E6EA",
+   "ratio": 6.08,
+   "where": "только превью: заглушка нативного поиска",
+   "ok": true,
+   "info": false
+  }
+ ],
+ "measured": [
+  {
+   "sel": ".lg-cat__name",
+   "label": "Инжиниринг",
+   "text": "#FFFFFF",
+   "bg": "rgb(52,129,134)",
+   "ratio": 4.54,
+   "width": 860
+  },
+  {
+   "sel": ".lg-cta__btn--main:not(.lg-cta__btn--berry) .lg-cta__h",
+   "label": "Расскажите коллегам о своём опыте",
+   "text": "#F0F8F7",
+   "bg": "rgb(41,122,130)",
+   "ratio": 4.64,
+   "width": 1100
+  },
+  {
+   "sel": ".lg-cta__btn--main:not(.lg-cta__btn--berry) .lg-cta__t",
+   "label": "Поделиться практикой",
+   "text": "#FFFFFF",
+   "bg": "rgb(43,119,128)",
+   "ratio": 5.18,
+   "width": 1100
+  },
+  {
+   "sel": ".lg-cta__btn--berry .lg-cta__h",
+   "label": "Голосование 2026",
+   "text": "#FBE3EC",
+   "bg": "rgb(174,46,89)",
+   "ratio": 5.19,
+   "width": 400
+  },
+  {
+   "sel": ".lg-new__chip",
+   "label": "Новое",
+   "text": "#FFFFFF",
+   "bg": "rgb(22,117,128)",
+   "ratio": 5.4,
+   "width": 400
+  },
+  {
+   "sel": ".lg-cta__btn--berry .lg-cta__t",
+   "label": "Чемпионат лучших практик",
+   "text": "#FFFFFF",
+   "bg": "rgb(182,50,94)",
+   "ratio": 5.82,
+   "width": 400
+  },
+  {
+   "sel": ".lg-hero__acc",
+   "label": "успешных",
+   "text": "#86CFC8",
+   "bg": "rgb(21,55,65)",
+   "ratio": 7.11,
+   "width": 1100
+  },
+  {
+   "sel": ".lg-cat__note",
+   "label": "Цифровизация и автоматизация",
+   "text": "#FFFFFF",
+   "bg": "rgb(38,88,103)",
+   "ratio": 7.85,
+   "width": 860
+  },
+  {
+   "sel": ".lg-hero__title",
+   "label": "База успешных практик",
+   "text": "#FFFFFF",
+   "bg": "rgb(21,55,65)",
+   "ratio": 12.69,
+   "width": 1100
+  }
+ ],
+ "links": {
+  "01_shapka": {
+   "count": 0,
+   "missing": [],
+   "extra": []
+  },
+  "02_knopki": {
+   "count": 3,
+   "missing": [],
+   "extra": []
+  },
+  "03_katalog": {
+   "count": 13,
+   "missing": [],
+   "extra": []
+  },
+  "04_novye-praktiki": {
+   "count": 0,
+   "missing": [],
+   "extra": []
+  },
+  "05_kuratory": {
+   "count": 2,
+   "missing": [],
+   "extra": []
+  }
+ },
+ "ok": true
+}
