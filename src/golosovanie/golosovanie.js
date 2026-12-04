@@ -227,23 +227,22 @@ function start(){
 select(0);
 if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',start);else start();
 
-/* ---------- обратный отсчёт ---------- */
-var dl=Date.parse(DEADLINE),cd=q('[data-cgl-cd]'),done=q('[data-cgl-done]');
+/* ---------- обратный отсчёт: дни, часы, минуты; обновление раз в минуту, без анимации ---------- */
+var dl=Date.parse(DEADLINE),cd=q('[data-cgl-cd]'),done=q('[data-cgl-done]'),tt=0;
 var nums=qa('.cgl-cd-num',cd),caps=qa('.cgl-cd-cap',cd);
-var F=[['день','дня','дней'],['час','часа','часов'],['минута','минуты','минут'],['секунда','секунды','секунд']];
+var F=[['день','дня','дней'],['час','часа','часов'],['минута','минуты','минут']];
 function tick(){
+  clearTimeout(tt);
   var ms=dl-Date.now();
   if(isNaN(dl)||ms<=0){cd.hidden=true;done.hidden=false;return;}
-  var s=Math.floor(ms/1000),v=[Math.floor(s/86400),Math.floor(s%86400/3600),Math.floor(s%3600/60),s%60];
+  var m=Math.ceil(ms/60000),v=[Math.floor(m/1440),Math.floor(m%1440/60),m%60];
   v.forEach(function(x,i){
-    var t=pad(x);
-    if(nums[i].textContent!==t){
-      nums[i].textContent=t;
-      if(!still()){nums[i].classList.remove('cgl-tick');void nums[i].offsetWidth;nums[i].classList.add('cgl-tick');}
-    }
-    caps[i].textContent=pl(x,F[i]);
+    var t=pad(x),c=pl(x,F[i]);
+    if(nums[i].textContent!==t)nums[i].textContent=t;
+    if(caps[i].textContent!==c)caps[i].textContent=c;
   });
-  setTimeout(tick,1000-ms%1000+20);
+  tt=setTimeout(tick,(ms%60000||60000)+50);
 }
+document.addEventListener('visibilitychange',function(){if(!document.hidden)tick();});
 tick();
 })();

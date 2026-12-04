@@ -55,7 +55,7 @@
 
 /* ---------- таймер ---------- */
 .cgl .cgl-cd-label{margin:0 0 12px;font:500 13px/20px var(--fs);color:var(--on2)}
-.cgl-cd{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
+.cgl-cd{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
 .cgl-cd-cell{padding:14px 4px 12px;border:1px solid rgba(255,255,255,.14);border-radius:12px;background:rgba(255,255,255,.06);text-align:center;overflow:hidden}
 .cgl-cd-num{display:block;font:600 34px/36px var(--fd);font-variant-numeric:tabular-nums;color:#FFFFFF}
 .cgl-cd-cap{display:block;margin-top:6px;font:500 12px/16px var(--fs);color:var(--on2)}
@@ -155,10 +155,8 @@
 @media (prefers-reduced-motion:no-preference){
   .cgl .cgl-tab,.cgl .cgl-btn,.cgl .cgl-mi,.cgl .cgl-slot label,.cgl .cgl-slot button,.cgl .cgl-slot .aui-button{transition:background-color .15s,border-color .15s,color .15s}
   .cgl-seg{transition:background-color .3s}
-  .cgl-cd-num.cgl-tick{animation:cgl-tick .3s ease-out}
   .cgl-panel.cgl-fade{animation:cgl-fade .15s ease-out}
 }
-@keyframes cgl-tick{from{transform:translateY(4px);opacity:0}to{transform:none;opacity:1}}
 @keyframes cgl-fade{from{opacity:0}to{opacity:1}}
 
 /* ---------- узкий контейнер ---------- */

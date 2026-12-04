@@ -101,12 +101,8 @@ async function vote(page, k, idx) {
   ok(await page.$$eval('.cgl-mi', e => e.length) === 6 && await page.$$eval('div.poll', e => e.length) === 6 && await count(page) === '2', 'ничего не задвоилось и не сломалось');
 
   console.log('Таймер');
-  const t1 = await page.$$eval('.cgl-cd-num', e => e.map(x => x.textContent).join(':'));
-  await page.waitForTimeout(1300);
-  const t2 = await page.$$eval('.cgl-cd-num', e => e.map(x => x.textContent).join(':'));
-  ok(t1 !== t2 && /^\d\d:\d\d:\d\d:\d\d$/.test(t2), `таймер тикает: ${t1} → ${t2}`);
   const caps = await page.$$eval('.cgl-cd-cap', e => e.map(x => x.textContent));
-  ok(caps.length === 4 && /^(день|дня|дней)$/.test(caps[0]), 'подписи склоняются: ' + caps.join(', '));
+  ok(caps.length === 3 && /^(день|дня|дней)$/.test(caps[0]) && /^(минута|минуты|минут)$/.test(caps[2]), 'три ячейки (дни, часы, минуты), подписи склоняются: ' + caps.join(', '));
   ok(errs.length === 0, 'нет ошибок в консоли' + (errs.length ? ': ' + errs.join(' | ') : ''));
   await ctx.close();
 
@@ -124,6 +120,21 @@ async function vote(page, k, idx) {
   ok((await active(page)) === 'nom-1|cgl-tab-1' && await count(page) === '6', 'все голоса отданы → открыта первая');
   await ctx.close();
 
+  console.log('Таймер: раз в минуту');
+  ({page, ctx, errs} = await open(browser, '', {clock: new Date('2026-12-17T17:58:30+03:00')}));
+  const m1 = await page.$$eval('.cgl-cd-num', e => e.map(x => x.textContent).join(':'));
+  ok(m1 === '01:00:02', 'за 1 д 0 ч 1 мин 30 с показывает 01:00:02 (минуты округляются вверх): ' + m1);
+  await page.clock.runFor(29000);
+  ok(await page.$$eval('.cgl-cd-num', e => e.map(x => x.textContent).join(':')) === m1, 'внутри минуты страница ничего не обновляет');
+  await page.clock.runFor(2000);
+  const m2 = await page.$$eval('.cgl-cd-num', e => e.map(x => x.textContent).join(':'));
+  ok(m2 === '01:00:01', 'на смене минуты значение обновилось: ' + m2);
+  await page.clock.runFor(60000);
+  ok(await page.$$eval('.cgl-cd-num', e => e.map(x => x.textContent).join(':')) === '01:00:00', 'через минуту — 01:00:00');
+  ok(await page.$$eval('.cgl-cd-num', e => e.every(x => getComputedStyle(x).animationName === 'none')), 'анимации цифр нет');
+  ok(errs.length === 0, 'нет ошибок в консоли');
+  await ctx.close();
+
   console.log('Окончание голосования');
   ({page, ctx, errs} = await open(browser, '', {clock: new Date('2026-12-18T18:00:05+03:00')}));
   ok(await page.$eval('[data-cgl-done]', e => !e.hidden && e.textContent === 'Голосование завершено') && await page.$eval('[data-cgl-cd]', e => e.hidden), 'после DEADLINE — «Голосование завершено»');
@@ -131,10 +142,6 @@ async function vote(page, k, idx) {
 
   console.log('Reduced motion');
   ({page, ctx, errs} = await open(browser, '', {ctx: {reducedMotion: 'reduce'}}));
-  const r1 = await page.$$eval('.cgl-cd-num', e => e.map(x => x.textContent).join(':'));
-  await page.waitForTimeout(1300);
-  const r2 = await page.$$eval('.cgl-cd-num', e => e.map(x => x.textContent).join(':'));
-  ok(r1 !== r2 && await page.$eval('.cgl-cd-num', e => getComputedStyle(e).animationName) === 'none', 'таймер обновляется без анимации');
   ok(await page.$eval('.cgl-seg', e => getComputedStyle(e).transitionDuration) === '0s', 'переходы отключены');
   await ctx.close();
 
@@ -180,7 +187,7 @@ async function vote(page, k, idx) {
     ok(g.darks === 1, 'одна тёмная карточка (шапка)');
     ok(g.glowCell <= .30, `свечение под подписями в ячейках таймера ${(g.glowCell * 100).toFixed(0)}% ≤ 30%`);
     ok(g.glow <= .45, `свечение под светлым текстом ${(g.glow * 100).toFixed(0)}% ≤ 45%`);
-    ok(g.cellsRow, 'таймер: 4 ячейки в ряд');
+    ok(g.cellsRow, 'таймер: 3 ячейки в ряд');
     ok(g.small.length === 0, 'интерактивные элементы ≥ 44 px' + (g.small.length ? ': ' + g.small.join(', ') : ''));
     if (w === 640) { ok(g.heroStack, 'шапка в столбик'); ok(g.menuAbove, 'меню номинаций над контентом'); }
     else { ok(!g.heroStack, 'шапка в две колонки'); ok(!g.menuAbove, 'меню слева от контента'); }
