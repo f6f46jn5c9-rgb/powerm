@@ -153,45 +153,131 @@ async function vote(page, k, idx) {
   ok(errs.length === 0, 'нет ошибок в консоли');
   await ctx.close();
 
+  console.log('Фон шапки');
+  ({page, ctx, errs} = await open(browser));
+  await page.waitForTimeout(600);
+  const bg = await page.evaluate(() => {
+    const img = document.querySelector('.cgl-bg-img'), box = document.querySelector('[data-cgl-bg]');
+    return {on: img.classList.contains('is-on'), loaded: img.complete && img.naturalWidth, op: getComputedStyle(img).opacity,
+      lqip: /^url\("data:image\/jpeg;base64,/.test(box.style.backgroundImage), fit: getComputedStyle(img).objectFit, pos: getComputedStyle(img).objectPosition,
+      alt: img.getAttribute('alt'), hid: img.getAttribute('aria-hidden')};
+  });
+  ok(bg.lqip, 'размытая заглушка подставлена сразу');
+  ok(bg.loaded > 0 && bg.on && bg.op === '1', 'фото загрузилось и проявилось (opacity 1)');
+  ok(bg.fit === 'cover' && bg.pos === '50% 85%' && bg.alt === '' && bg.hid === 'true', 'object-fit cover, center 85%, alt="" aria-hidden');
+  ok(await page.$eval('.cgl-bg-img', e => getComputedStyle(e).transitionDuration) === '0.4s', 'проявление 400 мс');
+  ok(errs.length === 0, 'нет ошибок в консоли');
+  await ctx.close();
+  ({page, ctx, errs} = await open(browser, '?nobg=1'));
+  await page.waitForTimeout(400);
+  const nb = await page.evaluate(() => {
+    const img = document.querySelector('.cgl-bg-img'), box = document.querySelector('[data-cgl-bg]');
+    return {on: img.classList.contains('is-on'), op: getComputedStyle(img).opacity, lqip: box.style.backgroundImage.length > 100,
+      bgc: getComputedStyle(document.querySelector('.cgl-hero')).backgroundColor};
+  });
+  ok(!nb.on && nb.op === '0' && nb.lqip && nb.bgc === 'rgb(4, 26, 31)', 'без вложения: остаётся заглушка на #041A1F');
+  const nonNet = errs.filter(e => !/Failed to load resource/.test(e));
+  ok(nonNet.length === 0, 'без вложения: ошибок нет, кроме сетевой (' + (errs.length - nonNet.length) + ' сетевая)');
+  const crNo = await heroContrast(page), minNo = Math.min(...Object.values(crNo));
+  ok(minNo >= 4.5, `без вложения текст читается: худший контраст на заглушке ${minNo}`);
+  await ctx.close();
+  ({page, ctx, errs} = await open(browser, '', {ctx: {reducedMotion: 'reduce'}}));
+  await page.waitForTimeout(300);
+  ok(await page.$eval('.cgl-bg-img', e => getComputedStyle(e).transitionDuration === '0s' && getComputedStyle(e).opacity === '1'), 'reduced motion: фото появляется сразу');
+  await ctx.close();
+
+  // Контраст текста шапки по пикселям: текст скрыт, снимок шапки с фото и затемнением, самый светлый пиксель под каждой строкой.
+  async function heroContrast(page) {
+    await page.addStyleTag({content: '.cgl-hero *{-webkit-text-fill-color:transparent!important;caret-color:transparent!important}'});
+    await page.mouse.move(0, 0);
+    await page.waitForTimeout(500);
+    const hero = await page.$('.cgl-hero');
+    const hb = await hero.boundingBox();
+    const shot = (await hero.screenshot()).toString('base64');
+    const items = await page.evaluate(() => {
+      const hr = document.querySelector('.cgl-hero').getBoundingClientRect(), out = [];
+      const add = (sel, color) => document.querySelectorAll(sel).forEach(e => {
+        if (e.closest('[hidden]')) return;
+        const r = document.createRange(); r.selectNodeContents(e);
+        [...r.getClientRects()].forEach(b => { if (b.width > 1) out.push({sel, color, x: b.left - hr.left, y: b.top - hr.top, w: b.width, h: b.height}); });
+      });
+      add('.cgl-tag', '#FFFFFF'); add('.cgl-stats', '#D3E4E8'); add('.cgl-hero h1', '#FFFFFF'); add('.cgl-lead', '#D3E4E8');
+      add('.cgl-btn-ghost', '#FFFFFF'); add('.cgl-cd-label', '#D3E4E8'); add('.cgl-cd-num', '#FFFFFF'); add('.cgl-cd-cap', '#D3E4E8');
+      return out;
+    });
+    const p2 = await page.context().newPage();
+    const res = await p2.evaluate(async ({shot, items, scale}) => {
+      const img = new Image(); img.src = 'data:image/png;base64,' + shot; await img.decode();
+      const c = document.createElement('canvas'); c.width = img.width; c.height = img.height;
+      const g = c.getContext('2d'); g.drawImage(img, 0, 0);
+      const lin = v => { v /= 255; return v <= 0.03928 ? v / 12.92 : Math.pow((v + 0.055) / 1.055, 2.4); };
+      const L = (r, gg, b) => 0.2126 * lin(r) + 0.7152 * lin(gg) + 0.0722 * lin(b);
+      const hex = h => L(parseInt(h.slice(1, 3), 16), parseInt(h.slice(3, 5), 16), parseInt(h.slice(5, 7), 16));
+      const worst = {};
+      for (const it of items) {
+        const x = Math.max(0, Math.floor(it.x * scale)), y = Math.max(0, Math.floor(it.y * scale));
+        const w = Math.min(c.width - x, Math.ceil(it.w * scale)), h = Math.min(c.height - y, Math.ceil(it.h * scale));
+        if (w <= 0 || h <= 0) continue;
+        const d = g.getImageData(x, y, w, h).data; let mx = 0;
+        for (let i = 0; i < d.length; i += 4) mx = Math.max(mx, L(d[i], d[i + 1], d[i + 2]));
+        const lt = hex(it.color), cr = (Math.max(lt, mx) + 0.05) / (Math.min(lt, mx) + 0.05);
+        if (!worst[it.sel] || cr < worst[it.sel]) worst[it.sel] = +cr.toFixed(2);
+      }
+      return worst;
+    }, {shot, items, scale: 1});
+    await p2.close();
+    return res;
+  }
+
   for (const w of [1100, 640]) {
     console.log(`Ширина контейнера ${w}`);
     ({page, ctx, errs} = await open(browser, `?w=${w}`, {ctx: {viewport: {width: w + 80, height: 900}}}));
+    await page.waitForTimeout(500);
     const g = await page.evaluate(() => {
       const root = document.querySelector('.cgl'), rr = root.getBoundingClientRect();
       const over = [...root.querySelectorAll('*')].filter(e => {
-        if (e.closest('[hidden]') || e.closest('.cgl-glow,.cgl-tracks')) return false;
+        if (e.closest('[hidden]') || e.closest('.cgl-bg')) return false;
         const r = e.getBoundingClientRect(); return r.width && (r.right > rr.right + 0.5 || r.left < rr.left - 0.5);
       }).map(e => e.className.baseVal !== undefined ? 'svg' : e.className);
       const box = s => document.querySelector(s).getBoundingClientRect();
       const darks = [...root.querySelectorAll('*')].filter(e => {
-        const cs = getComputedStyle(e); return cs.backgroundColor === 'rgb(11, 58, 71)' && e.getBoundingClientRect().height > 100;
+        const cs = getComputedStyle(e); return /^rgb\((4, 26, 31|11, 58, 71)\)$/.test(cs.backgroundColor) && e.getBoundingClientRect().height > 100 && !e.parentElement.closest('.cgl-hero');
       }).length;
-      const cells = [...document.querySelectorAll('.cgl-cd-cell')].map(c => Math.round(c.getBoundingClientRect().top));
+      const cells = [...document.querySelectorAll('.cgl-cd-cell')].map(c => c.getBoundingClientRect());
       const small = [...root.querySelectorAll('a[href],button')].filter(e => !e.closest('[hidden]') && e.getBoundingClientRect().height < 44 && !e.classList.contains('cgl-pr')).map(e => e.textContent);
-      const g0 = document.querySelector('.cgl-glow').getBoundingClientRect(), cx = g0.left + g0.width / 2, cy = g0.top + g0.height / 2, R = g0.width / 2;
-      let glow = 0, glowCell = 0;
-      const at = e => { const r = e.getBoundingClientRect(); const x = Math.max(r.left, Math.min(cx, r.right)), y = Math.max(r.top, Math.min(cy, r.bottom));
-        return .55 * Math.max(0, 1 - Math.hypot(x - cx, y - cy) / R); };
-      root.querySelectorAll('.cgl-cd-cap').forEach(e => { glowCell = Math.max(glowCell, at(e)); });
-      root.querySelectorAll('.cgl-lead,.cgl-cd-label,.cgl-stats span').forEach(e => {
-        const r = e.getBoundingClientRect(); if (!r.width) return;
-        const x = Math.max(r.left, Math.min(cx, r.right)), y = Math.max(r.top, Math.min(cy, r.bottom));
-        glow = Math.max(glow, .55 * Math.max(0, 1 - Math.hypot(x - cx, y - cy) / R));
-      });
-      return {glow, glowCell, width: Math.round(rr.width), over, darks, cellsRow: new Set(cells).size === 1,
-        heroStack: box('.cgl-hero-side').top > box('.cgl-hero-main').bottom - 1,
-        menuAbove: box('.cgl-menu').bottom <= box('.cgl-panels').top + 1, small};
+      const hero = box('.cgl-hero'), st = box('.cgl-stats'), tag = box('.cgl-tag'), col = box('.cgl-hero-col');
+      const shade = getComputedStyle(document.querySelector('.cgl-shade')).backgroundImage;
+      return {width: Math.round(rr.width), over, darks, small, heroH: Math.round(hero.height),
+        cellsRow: new Set(cells.map(c => Math.round(c.top))).size === 1, cellW: Math.round(cells[0].width),
+        statsCorner: Math.round(hero.right - st.right) === 48 && Math.round(st.top - hero.top) === 48,
+        statsUnderTag: st.top >= tag.bottom, colW: Math.round(col.width), shadeGrad: /linear-gradient/.test(shade),
+        objPos: getComputedStyle(document.querySelector('.cgl-bg-img')).objectPosition,
+        menuAbove: box('.cgl-menu').bottom <= box('.cgl-panels').top + 1};
     });
     ok(g.width === w, `ширина блока ${g.width}`);
     ok(g.over.length === 0, 'ничего не вылезает за край' + (g.over.length ? ': ' + g.over.slice(0, 5).join(', ') : ''));
     ok(g.darks === 1, 'одна тёмная карточка (шапка)');
-    ok(g.glowCell <= .30, `свечение под подписями в ячейках таймера ${(g.glowCell * 100).toFixed(0)}% ≤ 30%`);
-    ok(g.glow <= .45, `свечение под светлым текстом ${(g.glow * 100).toFixed(0)}% ≤ 45%`);
     ok(g.cellsRow, 'таймер: 3 ячейки в ряд');
     ok(g.small.length === 0, 'интерактивные элементы ≥ 44 px' + (g.small.length ? ': ' + g.small.join(', ') : ''));
-    if (w === 640) { ok(g.heroStack, 'шапка в столбик'); ok(g.menuAbove, 'меню номинаций над контентом'); }
-    else { ok(!g.heroStack, 'шапка в две колонки'); ok(!g.menuAbove, 'меню слева от контента'); }
+    if (w === 640) {
+      ok(g.heroH >= 460, `высота шапки ${g.heroH} (auto, ≥ 460)`);
+      ok(g.statsUnderTag && !g.statsCorner, 'цифры итогов в потоке под меткой');
+      ok(!g.shadeGrad && g.objPos === '78% 85%', 'затемнение во всю ширину, фото сдвинуто 78% 85%');
+      ok(g.menuAbove, 'меню номинаций над контентом');
+    } else {
+      ok(g.heroH === 500, `высота шапки ${g.heroH} = 500`);
+      ok(g.statsCorner, 'цифры итогов в правом верхнем углу (48/48)');
+      ok(g.colW === 640 && g.shadeGrad, 'колонка 640, градиентное затемнение');
+      ok(g.cellW === 84, `ячейка таймера ${g.cellW} px`);
+      ok(!g.menuAbove, 'меню слева от контента');
+    }
     ok(errs.length === 0, 'нет ошибок в консоли');
+    for (const [name, src] of [['превью-фото', null], ['полное фото 1672×941', '../chempionat-bg.jpg']]) {
+      if (src) { await page.evaluate(s => { const i = document.querySelector('.cgl-bg-img'); i.classList.remove('is-on'); i.onload = () => i.classList.add('is-on'); i.src = s; }, src); await page.waitForTimeout(500); }
+      const cr = await heroContrast(page);
+      const min = Math.min(...Object.values(cr));
+      ok(min >= 4.5, `контраст текста шапки (${name}), худшее ${min}: ` + Object.entries(cr).map(([k, v]) => k + ' ' + v).join(', '));
+    }
     await ctx.close();
   }
 

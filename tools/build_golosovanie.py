@@ -129,7 +129,7 @@ body{margin:0;background:#fff;font:14px/20px Arial,sans-serif;color:#172b4d}
 <button type="button" data-w="1100" aria-pressed="true">1100</button>
 <button type="button" data-w="640" aria-pressed="false">640</button>
 <button type="button" data-w="375" aria-pressed="false">375</button>
-<span>Опросы ниже — фиктивные (только для проверки); на странице Confluence это нативные макросы.</span>
+<span>?nobg=1 — шапка без вложения (заглушка). Опросы ниже — фиктивные (только для проверки); на странице Confluence это нативные макросы.</span>
 </div>
 <div class="pv-page">
 <div id="main-content" class="wiki-content">
@@ -193,7 +193,11 @@ def main():
     markup = build_html((SRC / 'golosovanie.html').read_text('utf-8'))
     js0 = (SRC / 'golosovanie.js').read_text('utf-8')
     css = build_css((SRC / 'golosovanie.css').read_text('utf-8'), safe_classes(markup, js0))
-    js = '\n'.join(l.strip() for l in (SRC / 'golosovanie.js').read_text('utf-8').strip().splitlines())
+    js = '\n'.join(l.strip() for l in js0.strip().splitlines())
+    # После блока «НАСТРОЙКИ» (он остаётся с комментариями) служебные комментарии-строки не нужны в макросе
+    head, sep, tail = js.partition('/* ========================================================= */')
+    tail = '\n'.join(l for l in tail.splitlines() if l and not re.match(r'^(//|/\*.*\*/$)', l))
+    js = head + sep + '\n' + tail
     macro = f'<style>{css}</style>\n{markup}\n<script>\n{js}\n</script>\n'
     OUT.mkdir(exist_ok=True)
     (OUT / 'preview').mkdir(exist_ok=True)
@@ -214,7 +218,10 @@ def main():
     polls = '\n<p>&nbsp;</p>\n'.join(
         f'<div class="conf-macro output-block" data-macro-name="poll"><div class="poll" data-poll="{i}"></div></div>'
         for i in range(1, 7))
-    pv = PREVIEW.replace('__MACRO__', macro.strip()).replace('__POLLS__', polls) \
+    # В предпросмотре вместо вложения Confluence — превью-фото рядом с index.html; ?nobg=1 — вложения нет (заглушка)
+    pv_macro, k = re.subn(r"var src=id\?[^\n]*", "var src=/[?&]nobg/.test(location.search)?'chempionat-bg-missing.jpg':'chempionat-bg-preview.jpg';", macro)
+    assert k == 1, 'не найдена строка адреса фона'
+    pv = PREVIEW.replace('__MACRO__', pv_macro.strip()).replace('__POLLS__', polls) \
         .replace('__DATA__', json.dumps(data, ensure_ascii=False))
     (OUT / 'preview/index.html').write_text(pv, 'utf-8')
     (R / 'tools/golosovanie_polls.txt').write_text(polls_text(noms), 'utf-8')
