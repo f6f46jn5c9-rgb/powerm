@@ -1,0 +1,411 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Предпросмотр — Голосование · Чемпионат лучших практик 2026</title>
+<style>
+/* Имитация окружения Confluence: эти стили намеренно «мешают» макросу. */
+body{margin:0;background:#fff;font:14px/20px Arial,sans-serif;color:#172b4d}
+.pv-bar{display:flex;gap:8px;align-items:center;flex-wrap:wrap;padding:12px 20px;background:#f4f5f7;border-bottom:1px solid #dfe1e6;font:13px Arial,sans-serif}
+.pv-bar button{padding:6px 12px;border:1px solid #c1c7d0;border-radius:3px;background:#fff;cursor:pointer}
+.pv-bar button[aria-pressed=true]{background:#0052cc;color:#fff;border-color:#0052cc}
+.pv-page{padding:24px 20px 60px}
+#main-content{margin:0 auto;width:1100px;max-width:100%}
+.wiki-content h1{font-size:24px;color:#172b4d;margin:30px 0 10px}
+.wiki-content h2{font-size:20px;color:#172b4d;margin:24px 0 8px}
+.wiki-content h3{font-size:16px;margin:20px 0 6px}
+.wiki-content p{margin:10px 0}
+.wiki-content a{color:#0052cc;text-decoration:underline}
+.wiki-content ol,.wiki-content ul{margin:10px 0;padding-left:40px}
+.wiki-content table{border-collapse:collapse;margin:10px 0}
+.wiki-content th,.wiki-content td{border:1px solid #c1c7d0;padding:7px 10px}
+.wiki-content button,.wiki-content input[type=submit]{font:14px Arial,sans-serif;padding:4px 10px;border-radius:3px;border:1px solid #c1c7d0;background:#f4f5f7}
+.wiki-content label{font-weight:bold;display:inline}
+.pv-note{margin:24px auto 0;width:1100px;max-width:100%;font:13px Arial,sans-serif;color:#5e6c84}
+</style>
+</head>
+<body>
+<div class="pv-bar">
+<b>Предпросмотр</b>
+<span>Ширина колонки:</span>
+<button type="button" data-w="1100" aria-pressed="true">1100</button>
+<button type="button" data-w="640" aria-pressed="false">640</button>
+<button type="button" data-w="375" aria-pressed="false">375</button>
+<span>Опросы ниже — фиктивные (только для проверки); на странице Confluence это нативные макросы.</span>
+</div>
+<div class="pv-page">
+<div id="main-content" class="wiki-content">
+<div class="conf-macro output-block" data-macro-name="html">
+<style>.cgl{--p900:#0B3A47;--p800:#0E4D5B;--p700:#12626F;--p600:#177A84;--p300:#86CFC8;--p200:#BDE5E0;--p100:#DFF2EF;--p50:#F0F8F7;--ground:#EEF3F5;--surface:#FFFFFF;--surface2:#F6F9FA;--line:#DCE5E9;--ink:#0E2A33;--ink2:#46616C;--ink3:#5E7784;--on2:#C6DCE0;--ok:#17704A;--okbg:#E3F4EC;--warn:#8A5A10;--warnbg:#FBF1DE;--fd:Manrope,Inter,"Segoe UI",system-ui,sans-serif;--fs:Inter,"Segoe UI",system-ui,sans-serif;--fc:"Roboto Condensed","Arial Narrow",Arial,sans-serif;--sh:0 1px 2px rgba(14,42,51,.05),0 12px 32px -16px rgba(14,42,51,.12);container-type:inline-size;display:block;max-width:1100px;margin:0 auto;padding:0;background:var(--ground);border-radius:28px;font-family:var(--fs);font-size:15px;line-height:24px;font-weight:400;color:var(--ink);text-align:left;word-break:normal;overflow-wrap:normal;hyphens:manual;-webkit-hyphens:manual}.cgl *,.cgl *::before,.cgl *::after{box-sizing:border-box!important}.cgl [hidden]{display:none!important}.cgl :focus-visible{outline:3px solid var(--p300)!important;outline-offset:2px!important}.cgl svg{display:inline-block!important;flex:none!important;vertical-align:middle!important}.cgl a{color:var(--p700)!important;text-decoration:none!important;background:none!important}.cgl h1,.cgl h2,.cgl h3,.cgl p{margin:0!important;padding:0!important;border:0!important;background:none!important;text-transform:none!important;text-shadow:none!important}.cgl button{margin:0!important;text-transform:none!important;text-shadow:none!important;-webkit-appearance:none!important;appearance:none!important}.cgl-in{padding:32px}.cgl-nav{display:flex!important;flex-wrap:wrap!important;gap:8px!important;margin:0 0 20px!important}.cgl .cgl-tab{display:inline-flex!important;align-items:center!important;min-height:44px!important;padding:10px 22px!important;border-radius:999px!important;font:600 15px/20px var(--fs)!important;color:var(--ink2)!important;text-decoration:none!important;background:transparent!important}.cgl a.cgl-tab:hover{background:var(--p50)!important;color:var(--ink2)!important;text-decoration:none!important}.cgl .cgl-tab-on,.cgl .cgl-tab-on:hover{background:var(--p900)!important;color:#FFFFFF!important}.cgl-hero{position:relative;overflow:hidden;isolation:isolate;background:var(--p900);border-radius:28px;padding:48px;color:#FFFFFF}.cgl-glow{position:absolute;z-index:-1;top:-330px;right:-300px;width:720px;height:720px;border-radius:50%;background:radial-gradient(closest-side,rgba(34,148,154,.55),transparent);pointer-events:none}.cgl-tracks{position:absolute;z-index:-1;right:0;bottom:0;width:520px;height:230px;opacity:.14;pointer-events:none}.cgl-hero-row{display:flex;flex-wrap:wrap;gap:40px 48px;align-items:center}.cgl-hero-main{flex:1 1 420px;min-width:0}.cgl-hero-side{flex:0 1 380px;min-width:0}.cgl-tag{display:inline-block;padding:4px 10px;border:2px solid rgba(255,255,255,.85);border-radius:6px;font:700 14px/20px var(--fc);letter-spacing:.08em;text-transform:uppercase;color:#FFFFFF}.cgl .cgl-hero h1{margin:22px 0 16px!important;font:700 52px/58px var(--fd)!important;letter-spacing:-.02em!important;color:#FFFFFF!important}.cgl .cgl-lead{max-width:560px!important;font:400 17px/27px var(--fs)!important;color:var(--on2)!important}.cgl-actions{display:flex;flex-wrap:wrap;gap:12px;margin-top:28px}.cgl .cgl-btn{display:inline-flex!important;align-items:center!important;justify-content:center!important;gap:8px!important;min-height:44px!important;padding:10px 22px!important;border:1.5px solid transparent!important;border-radius:999px!important;font:600 15px/20px var(--fs)!important;text-decoration:none!important;cursor:pointer!important;box-shadow:none!important}.cgl .cgl-btn-light{background:#FFFFFF!important;color:var(--p900)!important}.cgl .cgl-btn-light:hover{background:var(--p100)!important;color:var(--p900)!important;text-decoration:none!important}.cgl .cgl-btn-ghost{background:transparent!important;border-color:rgba(255,255,255,.4)!important;color:#FFFFFF!important}.cgl .cgl-btn-ghost:hover{background:rgba(255,255,255,.08)!important;border-color:rgba(255,255,255,.7)!important;color:#FFFFFF!important;text-decoration:none!important}.cgl .cgl-btn-2{background:#FFFFFF!important;border-color:var(--line)!important;color:var(--ink)!important}.cgl .cgl-btn-2:hover{border-color:var(--p300)!important;background:#FFFFFF!important;color:var(--ink)!important}.cgl .cgl-cd-label{margin:0 0 12px!important;font:500 13px/20px var(--fs)!important;color:var(--on2)!important}.cgl-cd{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}.cgl-cd-cell{padding:14px 4px 12px;border:1px solid rgba(255,255,255,.14);border-radius:12px;background:rgba(255,255,255,.06);text-align:center;overflow:hidden}.cgl-cd-num{display:block;font:600 34px/36px var(--fd);font-variant-numeric:tabular-nums;color:#FFFFFF}.cgl-cd-cap{display:block;margin-top:6px;font:500 12px/16px var(--fs);color:var(--on2)}.cgl .cgl-cd-done{padding:20px!important;border:1px solid rgba(255,255,255,.14)!important;border-radius:12px!important;background:rgba(255,255,255,.06)!important;font:700 22px/30px var(--fd)!important;color:#FFFFFF!important}.cgl-stats{display:flex;flex-wrap:wrap;gap:12px 28px;margin-top:24px;padding-top:20px;border-top:1px solid rgba(255,255,255,.14)}.cgl-stats b{display:block!important;font:700 28px/32px var(--fd)!important;font-variant-numeric:tabular-nums!important;color:#FFFFFF!important}.cgl-stats span{display:block!important;font:400 12px/16px var(--fs)!important;color:var(--on2)!important}.cgl .cgl-steps{display:grid!important;grid-template-columns:repeat(auto-fit,minmax(240px,1fr))!important;gap:20px 32px!important;margin:44px 0!important;padding:0!important;list-style:none!important}.cgl .cgl-steps li{display:flex!important;gap:14px!important;margin:0!important;padding:0!important;list-style:none!important}.cgl-step-n{flex:none;font:700 28px/32px var(--fd);font-variant-numeric:tabular-nums;color:var(--p700)}.cgl .cgl-steps h3{margin:5px 0 4px!important;font:600 15px/22px var(--fs)!important;color:var(--ink)!important}.cgl .cgl-steps p{font:400 14px/22px var(--fs)!important;color:var(--ink2)!important}.cgl-card{background:#FFFFFF;border-radius:20px;box-shadow:var(--sh);padding:24px}.cgl-ballot{margin-bottom:20px;scroll-margin-top:72px}.cgl-ballot-head{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:6px 24px;margin-bottom:16px}.cgl .cgl-ballot h2{font:700 22px/30px var(--fd)!important;color:var(--ink)!important}.cgl .cgl-count{font:400 15px/24px var(--fs)!important;color:var(--ink2)!important}.cgl-count b{font:700 22px/28px var(--fd)!important;font-variant-numeric:tabular-nums!important;color:var(--ink)!important}.cgl-scale{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:4px}.cgl-seg{display:block;height:10px;border-radius:4px;background:var(--line);cursor:pointer}.cgl-seg.is-cur{background:var(--p200)}.cgl-seg.is-v{background:var(--p600)}.cgl-labels{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:0 4px;margin-top:4px}.cgl .cgl-sl{display:flex!important;align-items:flex-start!important;gap:4px!important;min-height:44px!important;padding:6px 2px 4px 0!important;border:0!important;border-radius:6px!important;background:transparent!important;font:500 12px/16px var(--fs)!important;color:var(--ink3)!important;text-align:left!important;cursor:pointer!important}.cgl .cgl-sl:hover{color:var(--ink)!important}.cgl .cgl-sl.is-on{color:var(--ink)!important;font-weight:700!important}.cgl .cgl-sl svg{color:var(--ok)!important;margin-top:1px!important}.cgl-noms{display:flex;flex-wrap:wrap;gap:20px;align-items:flex-start}.cgl-menu{flex:1 1 280px;max-width:320px;padding:20px 12px}.cgl .cgl-menu-tag{margin:0 12px 8px!important;font:700 13px/20px var(--fc)!important;letter-spacing:.08em!important;text-transform:uppercase!important;color:var(--ink3)!important}.cgl .cgl-mi{display:flex!important;align-items:center!important;gap:12px!important;width:100%!important;min-height:44px!important;margin:0 0 2px!important;padding:10px 12px!important;border:0!important;border-radius:12px!important;background:transparent!important;font:400 14px/20px var(--fs)!important;color:var(--ink)!important;text-align:left!important;cursor:pointer!important}.cgl .cgl-mi:hover{background:var(--p50)!important;color:var(--ink)!important}.cgl .cgl-mi[aria-selected="true"]{background:var(--p100)!important;font-weight:600!important}.cgl-mi-n{flex:none;width:14px;font:700 13px/20px var(--fd);font-variant-numeric:tabular-nums;color:var(--ink3)}.cgl-mi[aria-selected="true"] .cgl-mi-n{color:var(--ink2)}.cgl-mi-t{flex:1 1 auto;min-width:0}.cgl-mi-c{flex:none;min-width:28px;padding:2px 6px;border-radius:8px;font:600 13px/16px var(--fd);font-variant-numeric:tabular-nums;color:var(--ink2);text-align:center}.cgl-mi-v{flex:none;display:inline-flex;align-items:center;gap:4px;padding:3px 8px;border-radius:8px;background:var(--okbg);font:600 12px/16px var(--fs);color:var(--ok)}.cgl-panels{flex:999 1 560px;min-width:0}.cgl-panel{padding:28px;scroll-margin-top:72px}.cgl .cgl-panel-meta{margin:0 0 6px!important;font:500 13px/20px var(--fs)!important;color:var(--ink3)!important}.cgl .cgl-panel h2{margin:0 0 20px!important;font:700 26px/34px var(--fd)!important;letter-spacing:-.01em!important;color:var(--ink)!important}.cgl .cgl-list{margin:0 0 24px!important;padding:0!important;list-style:none!important}.cgl .cgl-row{position:relative!important;display:flex!important;align-items:flex-start!important;gap:16px!important;margin:0!important;padding:14px 0!important;border-top:1px solid var(--line)!important;list-style:none!important}.cgl .cgl-row:last-child{border-bottom:1px solid var(--line)!important}.cgl-no{flex:none;margin-top:1px;padding:0 7px;border:1.5px solid var(--p900);border-radius:6px;font:700 14px/20px var(--fc);letter-spacing:.04em;font-variant-numeric:tabular-nums;color:var(--p900);white-space:nowrap}.cgl-row-b{flex:1 1 220px;min-width:0;display:flex;flex-direction:column}.cgl .cgl-pr{font:600 15px/22px var(--fs)!important;color:var(--ink)!important;text-decoration:none!important}.cgl a.cgl-pr::after{content:""!important;position:absolute!important;inset:0!important}.cgl a.cgl-pr:hover{color:var(--p700)!important;text-decoration:underline!important}.cgl-dep{margin-top:2px;font:400 13px/20px var(--fs);color:var(--ink3)}.cgl-soon{flex:none;margin-top:1px;padding:3px 8px;border-radius:8px;background:var(--warnbg);font:600 12px/16px var(--fs);color:var(--warn);white-space:nowrap}.cgl-vote{padding:20px;border-radius:16px;background:var(--surface2)}.cgl-vote-head{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:4px 16px;margin-bottom:14px}.cgl .cgl-vote h3{font:700 17px/24px var(--fd)!important;color:var(--ink)!important}.cgl .cgl-vote-note{font:400 13px/20px var(--fs)!important;color:var(--ink2)!important}.cgl .cgl-empty{font:400 14px/22px var(--fs)!important;color:var(--ink2)!important}.cgl-pn{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px;margin-top:24px}.cgl-slot{font:400 15px/22px var(--fs);color:var(--ink)}.cgl .cgl-slot .poll,.cgl .cgl-slot form,.cgl .cgl-slot .conf-macro{margin:0!important;padding:0!important;border:0!important;background:none!important;box-shadow:none!important}.cgl .cgl-slot p{margin:0 0 10px!important;font:400 14px/22px var(--fs)!important;color:var(--ink2)!important}.cgl .cgl-slot label{display:flex!important;align-items:center!important;gap:12px!important;width:100%!important;min-height:44px!important;margin:0 0 8px!important;padding:10px 14px!important;border:1.5px solid var(--line)!important;border-radius:12px!important;background:#FFFFFF!important;font:400 15px/22px var(--fs)!important;color:var(--ink)!important;cursor:pointer!important}.cgl .cgl-slot label:hover{border-color:var(--p300)!important}.cgl .cgl-slot label:has(input:checked){border-color:var(--p700)!important}.cgl .cgl-slot input[type="radio"],.cgl .cgl-slot input[type="checkbox"]{flex:none!important;width:18px!important;height:18px!important;margin:0!important;accent-color:var(--p700)!important}.cgl .cgl-slot button,.cgl .cgl-slot input[type="button"],.cgl .cgl-slot .aui-button{display:inline-flex!important;align-items:center!important;justify-content:center!important;min-height:44px!important;margin:8px 8px 0 0!important;padding:10px 22px!important;border:1.5px solid var(--line)!important;border-radius:999px!important;background:#FFFFFF!important;font:600 15px/20px var(--fs)!important;color:var(--ink)!important;text-decoration:none!important;cursor:pointer!important;box-shadow:none!important;height:auto!important}.cgl .cgl-slot button:hover,.cgl .cgl-slot input[type="button"]:hover,.cgl .cgl-slot .aui-button:hover{border-color:var(--p300)!important;background:#FFFFFF!important;color:var(--ink)!important}.cgl .cgl-slot input[type="submit"],.cgl .cgl-slot button[type="submit"],.cgl .cgl-slot .aui-button-primary{border-color:var(--p900)!important;background:var(--p900)!important;color:#FFFFFF!important;box-shadow:0 8px 16px -8px rgba(11,58,71,.5)!important}.cgl .cgl-slot input[type="submit"]:hover,.cgl .cgl-slot button[type="submit"]:hover,.cgl .cgl-slot .aui-button-primary:hover{border-color:var(--p800)!important;background:var(--p800)!important;color:#FFFFFF!important}.cgl .cgl-slot table.poll-results{width:100%!important;margin:0 0 4px!important;border:0!important;border-collapse:separate!important;border-spacing:0 8px!important;background:none!important}.cgl .cgl-slot table.poll-results th,.cgl .cgl-slot table.poll-results td{padding:12px 14px!important;border:0!important;background:#FFFFFF!important;vertical-align:middle!important;text-align:left!important;font:400 14px/20px var(--fs)!important;color:var(--ink)!important}.cgl .cgl-slot table.poll-results td:first-child,.cgl .cgl-slot table.poll-results th:first-child{border-radius:12px 0 0 12px!important}.cgl .cgl-slot table.poll-results td:last-child,.cgl .cgl-slot table.poll-results th:last-child{border-radius:0 12px 12px 0!important;width:1%!important;white-space:nowrap!important;text-align:right!important;font:700 15px/20px var(--fd)!important;font-variant-numeric:tabular-nums!important}.cgl .cgl-slot table.poll-results td:only-child{border-radius:12px!important;width:auto!important;text-align:left!important}.cgl-slot .poll-option{display:block!important}.cgl-slot .poll-bar{display:block!important;height:8px!important;margin-top:8px!important;border-radius:999px!important;background:var(--p100)!important;overflow:hidden!important}.cgl-slot .poll-bar>*{display:block!important;height:100%!important;border-radius:999px!important;background:var(--p600)!important}.cgl-foot{display:flex!important;flex-wrap:wrap!important;gap:4px 10px!important;margin-top:48px!important;padding-top:20px!important;border-top:1px solid var(--line)!important;font:400 14px/22px var(--fs)!important;color:var(--ink2)!important}@media (prefers-reduced-motion:no-preference){.cgl .cgl-tab,.cgl .cgl-btn,.cgl .cgl-mi,.cgl .cgl-slot label,.cgl .cgl-slot button,.cgl .cgl-slot .aui-button{transition:background-color .15s,border-color .15s,color .15s!important}.cgl-seg{transition:background-color .3s}.cgl-cd-num.cgl-tick{animation:cgl-tick .3s ease-out}.cgl-panel.cgl-fade{animation:cgl-fade .15s ease-out}}@keyframes cgl-tick{from{transform:translateY(4px);opacity:0}to{transform:none;opacity:1}}@keyframes cgl-fade{from{opacity:0}to{opacity:1}}@container (max-width:720px){.cgl-in{padding:24px}.cgl-hero{padding:32px 24px}.cgl .cgl-hero h1{font-size:38px!important;line-height:44px!important}.cgl-hero-main,.cgl-hero-side{flex:1 1 100%}.cgl-menu{max-width:none}.cgl-labels{grid-template-columns:repeat(3,minmax(0,1fr))}.cgl-panel{padding:24px 20px}.cgl .cgl-panel h2{font-size:22px!important;line-height:30px!important}.cgl .cgl-row{flex-wrap:wrap!important}}</style>
+<div class="cgl">
+<div class="cgl-in">
+<nav class="cgl-nav" aria-label="Разделы Чемпионата лучших практик">
+<a class="cgl-tab" href="#" data-cgl-hub>О чемпионате</a>
+<a class="cgl-tab cgl-tab-on" aria-current="page">Голосование</a>
+</nav>
+<section class="cgl-hero" aria-labelledby="cgl-h1">
+<div class="cgl-glow" aria-hidden="true"></div>
+<svg class="cgl-tracks" viewBox="0 0 520 230" fill="none" stroke="#86CFC8" stroke-width="1.5" aria-hidden="true" focusable="false"><path d="M40 230C170 228 300 196 520 70"/><path d="M80 230C200 230 320 210 520 104"/><path d="M120 230C230 232 340 224 520 138"/><path d="M160 230C260 234 360 236 520 172"/></svg>
+<div class="cgl-hero-row">
+<div class="cgl-hero-main">
+<span class="cgl-tag">ЧЕМПИОНАТ ЛУЧШИХ ПРАКТИК · 2026</span>
+<h1 id="cgl-h1">Голосование открыто</h1>
+<p class="cgl-lead">34 практики подразделений «Силовых машин» вышли в финал. Выберите лучшую в каждой из шести номинаций — победителей определят голоса коллег.</p>
+<div class="cgl-actions">
+<a class="cgl-btn cgl-btn-light" href="#ballot">Перейти к номинациям</a>
+<a class="cgl-btn cgl-btn-ghost" href="#" data-cgl-hub>О чемпионате</a>
+</div>
+</div>
+<div class="cgl-hero-side">
+<p class="cgl-cd-label">До окончания голосования · <span data-cgl-dl>[ДАТА]</span></p>
+<div class="cgl-cd" role="timer" aria-label="Сколько осталось до окончания голосования" data-cgl-cd>
+<div class="cgl-cd-cell"><span class="cgl-cd-num">00</span><span class="cgl-cd-cap">дней</span></div>
+<div class="cgl-cd-cell"><span class="cgl-cd-num">00</span><span class="cgl-cd-cap">часов</span></div>
+<div class="cgl-cd-cell"><span class="cgl-cd-num">00</span><span class="cgl-cd-cap">минут</span></div>
+<div class="cgl-cd-cell"><span class="cgl-cd-num">00</span><span class="cgl-cd-cap">секунд</span></div>
+</div>
+<p class="cgl-cd-done" data-cgl-done hidden>Голосование завершено</p>
+<div class="cgl-stats">
+<div><b>34</b><span>практики</span></div>
+<div><b>6</b><span>номинаций</span></div>
+<div><b>13</b><span>подразделений</span></div>
+</div>
+</div>
+</div>
+</section>
+<ol class="cgl-steps">
+<li><span class="cgl-step-n">01</span><div><h3>Изучите практики</h3><p>Название практики ведёт на её страницу с описанием и результатами.</p></div></li>
+<li><span class="cgl-step-n">02</span><div><h3>Голосуйте в каждой номинации</h3><p>В номинации — один голос. Шесть номинаций — шесть голосов.</p></div></li>
+<li><span class="cgl-step-n">03</span><div><h3>Голос можно изменить</h3><p>До закрытия голосования. Кто за кого голосовал, не видно никому.</p></div></li>
+</ol>
+<section class="cgl-card cgl-ballot" id="ballot" aria-labelledby="cgl-ballot-h">
+<div class="cgl-ballot-head">
+<h2 id="cgl-ballot-h">Ваш бюллетень</h2>
+<p class="cgl-count" aria-live="polite"><b data-cgl-n>0</b> из 6 номинаций — голос отдан</p>
+</div>
+<div class="cgl-scale" role="img" aria-label="Голос отдан в 0 из 6 номинаций" data-cgl-scale></div>
+<div class="cgl-labels" data-cgl-labels></div>
+</section>
+<div class="cgl-noms">
+<div class="cgl-card cgl-menu">
+<p class="cgl-menu-tag" id="cgl-menu-h">НОМИНАЦИИ</p>
+<div role="tablist" aria-orientation="vertical" aria-label="Номинации чемпионата" data-cgl-tabs></div>
+</div>
+<div class="cgl-panels" data-cgl-panels></div>
+</div>
+<footer class="cgl-foot"><span>Итоги — <span data-cgl-res>[ДАТА ИТОГОВ]</span></span><span aria-hidden="true">·</span><span>Авторов практик-победителей наградят на подведении итогов</span></footer>
+</div>
+</div>
+<script>
+(function(){
+'use strict';
+/* ======================= НАСТРОЙКИ ======================= */
+// Срок окончания голосования. Временная дата — заменить, когда утвердят дату.
+var DEADLINE='2026-12-18T18:00:00+03:00';
+// Подпись даты окончания на странице — заменить, когда утвердят дату.
+var DEADLINE_LABEL='[ДАТА]';
+// Подпись даты подведения итогов (подвал).
+var RESULTS_LABEL='[ДАТА ИТОГОВ]';
+// Ссылка на страницу-хаб «О чемпионате».
+var HUB_URL='#';
+// Селекторы нативного опроса Confluence. Их сверяют на странице-копии (см. README).
+var POLL_SEL='div.poll';              // корень опроса
+var VOTED_SEL='table.poll-results';   // таблица результатов: появляется после голоса
+var FORM_SEL='input[type="radio"],input[type="checkbox"]'; // активная форма голосования
+var KB='https://kb.severstal.com/pages/viewpage.action?pageId=';
+/* Номинации и практики: [название, подразделение, ссылка].
+Ссылка — pageId (только цифры) или полный адрес страницы.
+'' — страницы пока нет: выводится метка «Страница готовится».
+Чтобы добавить ссылку, впишите pageId в третье поле — метка исчезнет сама.
+Стартовые номера (№ 01–34) считаются по порядку. */
+var NOMS=[
+{t:'Автономные и ИИ-инструменты без программирования',s:'ИИ-инструменты',p:[
+['Внедрение макроса печати бирок и пересылочных документов','ЭЛС','550142884'],
+['Внедрение макроса «Сборщик данных» в Excel','ЭЛС','598705512'],
+['Автономные HTML-инструменты для цеховой аналитики без риска утечки данных','ЭЛС','550142935'],
+['Конструктор СОП','ЛМЗ','595984669'],
+['Конструктор стандартов рабочих мест, надписей, табличек','Реостат','592806991'],
+['Монитор аналитики заданий в СПМ','ЛМЗ','584516719'],
+['Конструктор тестов: проверка знаний по методу SMART','Реостат','584516742'],
+['Анализ ТЕЕРа для отслеживания эффективности работы оборудования','ЭЛС','598704759']]},
+{t:'Цифровизация и автоматизация',s:'Цифровизация',p:[
+['Передача компетенций по разработке BI-отчетов','ИТ','330105599'],
+['RPA-автоматизация учета ТМЦ в SAP для модели закупочного самообслуживания (функция закупок)','Закупки','598705438'],
+['Дашборд качества плана и исполнения сменно-суточных заданий','ЛМЗ','573178415'],
+['Монитор проектов','Инжиниринг',''],
+['Конструктор написания ТЗ для инвестиций','Закупки',''],
+['ВЗИ ВЗМ','Закупки','']]},
+{t:'Операционная эффективность и качество',s:'Эффективность',p:[
+['Система «Поднятая рука» — оперативное оповещение о несоответствиях и их разбор','Качество','556171880'],
+['Калькуляторы драйверной численности сбытовых подразделений','Сбыты','573178509'],
+['Система управления затратами на инструмент','Инжиниринг','573178462'],
+['Алгоритм выбора места хранения готовой продукции (система адресного хранения)','ЭЛС','573178374'],
+['Блокировка передачи деталей без предъявления ОТК','ЛМЗ','573178340'],
+['Дашборд повторяемости несоответствий','ЭЛС','584516762']]},
+{t:'Клиентоориентированность',s:'Клиенты',p:[
+['Внедрение единого контура управления обращениями клиентов','Сбыты','556171580'],
+['Комплексное сервисное обслуживание','Дивизион сервиса','556171919'],
+['Типовые программы обучения персонала заказчиков','Дивизион промышленной продукции','573178487'],
+['Методика реагирования на обратную связь заказчиков','Дивизион сервиса','573178398']]},
+{t:'Люди и компетенции',s:'Люди',p:[
+['Журнал «Мастер-класс» для линейных руководителей на производстве','HR','483263495'],
+['Формула идей','Реостат','508002436'],
+['Карта регионов-доноров для привлечения вахтового персонала','HR','575668619'],
+['Создание и использование внутреннего раздела Базы знаний','Закупки','']]},
+{t:'Безопасность труда',s:'Безопасность',p:[
+['Безопасность как культура, а не контроль','ТКЗ','592807020'],
+['Интерактивная карта цеха по зонам и опасным факторам','ЭЛС','575668860'],
+['Проведение интерактивного инструктажа в цехе по охране труда (безопасные методы и приемы выполнения работ)','ЛМЗ','544014913'],
+['Приложение для поиска схем строповки по номеру чертежа и система обзора слепых зон мостового крана','Дирекция по техническому и технологическому развитию','575668570'],
+['Каталог технических решений для работ на высоте','ЛМЗ','573178437'],
+['Матрица рисков и реестр рисков по профессии сварщика (сварка с подогревом)','ЛМЗ','584516805']]}
+];
+/* ========================================================= */
+
+var me=document.currentScript;
+var root=me&&me.previousElementSibling;
+if(!root||!root.classList||!root.classList.contains('cgl')){var all=document.querySelectorAll('.cgl');root=all[all.length-1];}
+if(!root||root.getAttribute('data-cgl-ready'))return;
+root.setAttribute('data-cgl-ready','1');
+
+var N=NOMS.length;
+function q(s,c){return (c||root).querySelector(s);}
+function qa(s,c){return Array.prototype.slice.call((c||root).querySelectorAll(s));}
+function esc(s){return String(s).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c];});}
+function pad(n){return n<10?'0'+n:String(n);}
+function pl(n,f){var a=n%10,b=n%100;return f[a===1&&b!==11?0:a>=2&&a<=4&&(b<12||b>14)?1:2];}
+function still(){return window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;}
+var ICON_OK='<svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M3 8.5l3.2 3.2L13 4.8"/></svg>';
+function arrow(d){return '<svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="'+(d<0?'M13 8H3M7 4L3 8l4 4':'M3 8h10M9 4l4 4-4 4')+'"/></svg>';}
+var PR=['практика','практики','практик'];
+
+/* ---------- тексты из настроек ---------- */
+qa('[data-cgl-hub]').forEach(function(a){a.setAttribute('href',HUB_URL);});
+qa('[data-cgl-dl]').forEach(function(e){e.textContent=DEADLINE_LABEL;});
+qa('[data-cgl-res]').forEach(function(e){e.textContent=RESULTS_LABEL;});
+
+/* ---------- разметка номинаций ---------- */
+var tabsEl=q('[data-cgl-tabs]'),panelsEl=q('[data-cgl-panels]'),scaleEl=q('[data-cgl-scale]'),labelsEl=q('[data-cgl-labels]');
+var num=0,th='',ph='',sh='',lh='';
+NOMS.forEach(function(nm,i){
+var k=i+1,c=nm.p.length;
+th+='<button type="button" role="tab" class="cgl-mi" id="cgl-tab-'+k+'" aria-controls="nom-'+k+'" aria-selected="false" tabindex="-1">'+
+'<span class="cgl-mi-n">'+k+'</span><span class="cgl-mi-t">'+esc(nm.t)+'</span><span class="cgl-mi-c">'+c+'</span>'+
+'<span class="cgl-mi-v" hidden>'+ICON_OK+'голос</span></button>';
+var rows=nm.p.map(function(p){
+num++;
+var u=p[2]?(/^\d+$/.test(p[2])?KB+p[2]:p[2]):'';
+return '<li class="cgl-row"><span class="cgl-no">№ '+pad(num)+'</span><span class="cgl-row-b">'+
+(u?'<a class="cgl-pr" href="'+esc(u)+'" target="_blank" rel="noopener">'+esc(p[0])+'</a>':'<span class="cgl-pr">'+esc(p[0])+'</span>')+
+'<span class="cgl-dep">'+esc(p[1])+'</span></span>'+(u?'':'<span class="cgl-soon">Страница готовится</span>')+'</li>';
+}).join('');
+ph+='<section class="cgl-card cgl-panel" role="tabpanel" id="nom-'+k+'" aria-labelledby="cgl-tab-'+k+'" hidden>'+
+'<p class="cgl-panel-meta">Номинация '+k+' из '+N+' · '+c+' '+pl(c,PR)+'</p><h2>'+esc(nm.t)+'</h2>'+
+'<ol class="cgl-list">'+rows+'</ol>'+
+'<div class="cgl-vote"><div class="cgl-vote-head"><h3>Ваш голос в номинации</h3><p class="cgl-vote-note">Один голос · можно переголосовать до '+esc(DEADLINE_LABEL)+'</p></div>'+
+'<div class="cgl-slot" data-slot="'+k+'"></div><p class="cgl-empty">Опрос появится здесь после публикации страницы</p></div>'+
+'<div class="cgl-pn"><button type="button" class="cgl-btn cgl-btn-2" data-go="-1">'+arrow(-1)+'Предыдущая</button>'+
+'<button type="button" class="cgl-btn cgl-btn-2" data-go="1">Следующая номинация'+arrow(1)+'</button></div></section>';
+sh+='<span class="cgl-seg" data-k="'+k+'"></span>';
+lh+='<button type="button" class="cgl-sl" data-k="'+k+'"></button>';
+});
+tabsEl.innerHTML=th;panelsEl.innerHTML=ph;scaleEl.innerHTML=sh;labelsEl.innerHTML=lh;
+var tabs=qa('.cgl-mi',tabsEl),panels=qa('.cgl-panel',panelsEl),slots=qa('.cgl-slot',panelsEl),segs=qa('.cgl-seg',scaleEl),labs=qa('.cgl-sl',labelsEl);
+
+/* ---------- состояние ---------- */
+var cur=0,voted=[],touched=false;
+function shown(el,stop){
+for(;el&&el!==stop;el=el.parentElement){
+if(el.hidden)return false;
+var cs=getComputedStyle(el);if(cs.display==='none'||cs.visibility==='hidden')return false;
+}
+return true;
+}
+function isVoted(slot){
+var res=qa(VOTED_SEL,slot).filter(function(e){return shown(e,slot);});
+if(!res.length)return false;
+return !qa(FORM_SEL,slot).some(function(e){return !e.disabled&&shown(e,slot);});
+}
+function refresh(){
+voted=slots.map(isVoted);
+var n=voted.filter(Boolean).length;
+q('[data-cgl-n]').textContent=n;
+scaleEl.setAttribute('aria-label','Голос отдан в '+n+' из '+N+' номинаций');
+NOMS.forEach(function(nm,i){
+var v=voted[i],c=nm.p.length,k=i+1;
+tabs[i].querySelector('.cgl-mi-c').hidden=v;
+tabs[i].querySelector('.cgl-mi-v').hidden=!v;
+tabs[i].setAttribute('aria-label','Номинация '+k+'. '+nm.t+'. '+c+' '+pl(c,PR)+(v?'. Голос отдан':''));
+segs[i].className='cgl-seg'+(v?' is-v':i===cur?' is-cur':'');
+labs[i].className='cgl-sl'+(i===cur?' is-on':'');
+labs[i].innerHTML=(v?ICON_OK:'')+'<span>'+esc(nm.s)+'</span>';
+labs[i].setAttribute('aria-label',nm.s+(v?': голос отдан':': голоса нет')+'. Открыть номинацию');
+var e=slots[i].nextElementSibling;if(e)e.hidden=!!slots[i].firstElementChild;
+});
+}
+var timer=0;
+function later(){clearTimeout(timer);timer=setTimeout(refresh,60);}
+
+/* ---------- переключение номинаций ---------- */
+function select(i,focusTab){
+i=(i%N+N)%N;
+var was=cur;cur=i;
+tabs.forEach(function(t,j){t.setAttribute('aria-selected',j===i?'true':'false');t.tabIndex=j===i?0:-1;});
+panels.forEach(function(p,j){
+if(j===i){
+if(p.hidden||was!==i){p.classList.remove('cgl-fade');void p.offsetWidth;p.classList.add('cgl-fade');}
+p.hidden=false;
+}else p.hidden=true;
+});
+if(focusTab)tabs[i].focus();
+refresh();
+}
+function reveal(el){
+var r=el.getBoundingClientRect();
+if(r.top<0||r.top>(window.innerHeight||800)*0.75){try{el.scrollIntoView({behavior:still()?'auto':'smooth',block:'start'});}catch(e){el.scrollIntoView(true);}}
+}
+function setHash(i){try{history.replaceState(history.state,'','#nom-'+(i+1));}catch(e){}}
+function fromHash(){var m=/^#nom-(\d+)$/.exec(location.hash||'');var k=m?+m[1]:0;return k>=1&&k<=N?k-1:-1;}
+
+tabsEl.addEventListener('click',function(e){
+var t=e.target.closest('[role="tab"]');if(!t)return;
+touched=true;select(tabs.indexOf(t));setHash(cur);
+});
+tabsEl.addEventListener('keydown',function(e){
+var i=tabs.indexOf(e.target.closest('[role="tab"]'));if(i<0)return;
+var k=e.key,j=-1;
+if(k==='ArrowDown'||k==='ArrowRight')j=i+1;else if(k==='ArrowUp'||k==='ArrowLeft')j=i-1;else if(k==='Home')j=0;else if(k==='End')j=N-1;
+if(j<0)return;
+e.preventDefault();touched=true;select(j,true);setHash(cur);
+});
+panelsEl.addEventListener('click',function(e){
+var b=e.target.closest('[data-go]');if(!b)return;
+var d=+b.getAttribute('data-go');touched=true;select(cur+d);setHash(cur);
+var nb=panels[cur].querySelector('[data-go="'+d+'"]');if(nb)nb.focus();
+reveal(panels[cur]);
+});
+function openFromBallot(e){
+var b=e.target.closest('[data-k]');if(!b)return;
+touched=true;select(+b.getAttribute('data-k')-1);setHash(cur);reveal(panels[cur]);
+}
+scaleEl.addEventListener('click',openFromBallot);
+labelsEl.addEventListener('click',openFromBallot);
+window.addEventListener('hashchange',function(){var i=fromHash();if(i>=0){touched=true;select(i);reveal(panels[i]);}});
+
+/* ---------- перенос нативных опросов в слоты ---------- */
+function skip(n){if(/^(SCRIPT|STYLE)$/.test(n.tagName))return true;
+return n.tagName==='P'&&!n.textContent.trim()&&!n.querySelector('img,input,form,iframe');}
+function nextBlock(n){while(n&&!/wiki-content/.test(n.className||'')&&n.id!=='main-content'){
+var s=n.nextElementSibling;while(s&&skip(s))s=s.nextElementSibling;if(s)return s;n=n.parentElement;}return null;}
+function isPoll(b){return b.matches(POLL_SEL)||!!b.querySelector(POLL_SEL);}
+var observer=window.MutationObserver?new MutationObserver(later):null;
+function transfer(){
+var free=slots.filter(function(s){return !s.firstElementChild;});
+if(!free.length)return 0;
+var found=[],c=root;
+while(found.length<free.length){
+c=nextBlock(c);
+if(!c||!isPoll(c))break;
+found.push(c);
+}
+found.forEach(function(b,i){free[i].appendChild(b);});
+return found.length;
+}
+function pickStart(){
+var h=fromHash();
+if(h>=0){select(h);reveal(panels[h]);return;}
+var i=voted.indexOf(false);select(i<0?0:i);
+}
+function start(){
+transfer();
+if(observer)slots.forEach(function(s){observer.observe(s,{childList:true,subtree:true,attributes:true,attributeFilter:['class','style','hidden','disabled']});});
+refresh();
+pickStart();
+window.addEventListener('load',function(){if(transfer()){refresh();if(!touched)pickStart();}});
+}
+select(0);
+if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',start);else start();
+
+/* ---------- обратный отсчёт ---------- */
+var dl=Date.parse(DEADLINE),cd=q('[data-cgl-cd]'),done=q('[data-cgl-done]');
+var nums=qa('.cgl-cd-num',cd),caps=qa('.cgl-cd-cap',cd);
+var F=[['день','дня','дней'],['час','часа','часов'],['минута','минуты','минут'],['секунда','секунды','секунд']];
+function tick(){
+var ms=dl-Date.now();
+if(isNaN(dl)||ms<=0){cd.hidden=true;done.hidden=false;return;}
+var s=Math.floor(ms/1000),v=[Math.floor(s/86400),Math.floor(s%86400/3600),Math.floor(s%3600/60),s%60];
+v.forEach(function(x,i){
+var t=pad(x);
+if(nums[i].textContent!==t){
+nums[i].textContent=t;
+if(!still()){nums[i].classList.remove('cgl-tick');void nums[i].offsetWidth;nums[i].classList.add('cgl-tick');}
+}
+caps[i].textContent=pl(x,F[i]);
+});
+setTimeout(tick,1000-ms%1000+20);
+}
+tick();
+})();
+</script>
+</div>
+<p><br></p>
+<div class="conf-macro output-block" data-macro-name="poll"><div class="poll" data-poll="1"></div></div>
+<p>&nbsp;</p>
+<div class="conf-macro output-block" data-macro-name="poll"><div class="poll" data-poll="2"></div></div>
+<p>&nbsp;</p>
+<div class="conf-macro output-block" data-macro-name="poll"><div class="poll" data-poll="3"></div></div>
+<p>&nbsp;</p>
+<div class="conf-macro output-block" data-macro-name="poll"><div class="poll" data-poll="4"></div></div>
+<p>&nbsp;</p>
+<div class="conf-macro output-block" data-macro-name="poll"><div class="poll" data-poll="5"></div></div>
+<p>&nbsp;</p>
+<div class="conf-macro output-block" data-macro-name="poll"><div class="poll" data-poll="6"></div></div>
+</div>
+</div>
+<script>
+/* Переключатель ширины колонки */
+(function(){
+  var mc=document.getElementById('main-content');
+  var bs=document.querySelectorAll('.pv-bar [data-w]');
+  function set(w){mc.style.width=w+'px';for(var i=0;i<bs.length;i++)bs[i].setAttribute('aria-pressed',bs[i].getAttribute('data-w')==w?'true':'false');}
+  for(var i=0;i<bs.length;i++)bs[i].addEventListener('click',function(){set(this.getAttribute('data-w'));});
+  var m=/[?&]w=(\d+)/.exec(location.search);if(m)set(m[1]);
+})();
+/* Фиктивные опросы: форма с радиокнопками и «Сохранить» -> table.poll-results + «Изменить голос».
+   ?voted=1,6 — открыть страницу так, будто в этих номинациях голос уже отдан. */
+(function(){
+  var DATA=[{"title": "Автономные и ИИ-инструменты без программирования", "opts": ["№ 01 Внедрение макроса печати бирок и пересылочных документов", "№ 02 Внедрение макроса «Сборщик данных» в Excel", "№ 03 Автономные HTML-инструменты для цеховой аналитики без риска утечки данных", "№ 04 Конструктор СОП", "№ 05 Конструктор стандартов рабочих мест, надписей, табличек", "№ 06 Монитор аналитики заданий в СПМ", "№ 07 Конструктор тестов: проверка знаний по методу SMART", "№ 08 Анализ ТЕЕРа для отслеживания эффективности работы оборудования"]}, {"title": "Цифровизация и автоматизация", "opts": ["№ 09 Передача компетенций по разработке BI-отчетов", "№ 10 RPA-автоматизация учета ТМЦ в SAP для модели закупочного самообслуживания (функция закупок)", "№ 11 Дашборд качества плана и исполнения сменно-суточных заданий", "№ 12 Монитор проектов", "№ 13 Конструктор написания ТЗ для инвестиций", "№ 14 ВЗИ ВЗМ"]}, {"title": "Операционная эффективность и качество", "opts": ["№ 15 Система «Поднятая рука» — оперативное оповещение о несоответствиях и их разбор", "№ 16 Калькуляторы драйверной численности сбытовых подразделений", "№ 17 Система управления затратами на инструмент", "№ 18 Алгоритм выбора места хранения готовой продукции (система адресного хранения)", "№ 19 Блокировка передачи деталей без предъявления ОТК", "№ 20 Дашборд повторяемости несоответствий"]}, {"title": "Клиентоориентированность", "opts": ["№ 21 Внедрение единого контура управления обращениями клиентов", "№ 22 Комплексное сервисное обслуживание", "№ 23 Типовые программы обучения персонала заказчиков", "№ 24 Методика реагирования на обратную связь заказчиков"]}, {"title": "Люди и компетенции", "opts": ["№ 25 Журнал «Мастер-класс» для линейных руководителей на производстве", "№ 26 Формула идей", "№ 27 Карта регионов-доноров для привлечения вахтового персонала", "№ 28 Создание и использование внутреннего раздела Базы знаний"]}, {"title": "Безопасность труда", "opts": ["№ 29 Безопасность как культура, а не контроль", "№ 30 Интерактивная карта цеха по зонам и опасным факторам", "№ 31 Проведение интерактивного инструктажа в цехе по охране труда (безопасные методы и приемы выполнения работ)", "№ 32 Приложение для поиска схем строповки по номеру чертежа и система обзора слепых зон мостового крана", "№ 33 Каталог технических решений для работ на высоте", "№ 34 Матрица рисков и реестр рисков по профессии сварщика (сварка с подогревом)"]}];
+  var pre=(/[?&]voted=([\d,]+)/.exec(location.search)||[])[1];
+  pre=pre?pre.split(',').map(Number):[];
+  function esc(s){return String(s).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c];});}
+  Array.prototype.forEach.call(document.querySelectorAll('div.poll[data-poll]'),function(poll){
+    var k=+poll.getAttribute('data-poll'),opts=DATA[k-1].opts,title=DATA[k-1].title;
+    var base=opts.map(function(_,i){return (i*7+k*5)%13+3;});
+    var choice=pre.indexOf(k)>=0?0:-1;
+    function form(){
+      poll.innerHTML='<form class="poll-form"><p class="poll-title">'+esc(title)+'</p>'+
+        opts.map(function(o,i){return '<label><input type="radio" name="poll-'+k+'" value="'+i+'"'+(i===choice?' checked':'')+'> '+esc(o)+'</label>';}).join('')+
+        '<input type="submit" class="aui-button" value="Сохранить"></form>';
+      poll.querySelector('form').addEventListener('submit',function(e){
+        e.preventDefault();
+        var r=poll.querySelector('input:checked');
+        if(!r){alert('Выберите вариант');return;}
+        choice=+r.value;results();
+      });
+    }
+    function results(){
+      var c=base.slice();c[choice]++;
+      var tot=c.reduce(function(a,b){return a+b;},0);
+      poll.innerHTML='<p class="poll-title">'+esc(title)+'</p><table class="poll-results"><tbody>'+
+        opts.map(function(o,i){var pc=Math.round(c[i]*100/tot);
+          return '<tr><td><div class="poll-option">'+esc(o)+'<div class="poll-bar"><span style="width:'+pc+'%"></span></div></div></td><td class="poll-percent">'+pc+'%</td></tr>';}).join('')+
+        '</tbody></table><p class="poll-total">Всего голосов: '+tot+'</p><button type="button" class="aui-button" data-change>Изменить голос</button>';
+      poll.querySelector('[data-change]').addEventListener('click',form);
+    }
+    if(choice>=0)results();else form();
+  });
+})();
+</script>
+</body>
+</html>

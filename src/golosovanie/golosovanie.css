@@ -1,0 +1,175 @@
+/* «Лагуна» — страница «Голосование» Чемпионата лучших практик БС СМ 2026.
+   Всё под корневым классом .cgl. Сборка (tools/build_golosovanie.py) снимает комментарии,
+   ставит !important всем объявлениям вне @keyframes и ужимает пробелы. */
+
+.cgl{
+  --p900:#0B3A47;--p800:#0E4D5B;--p700:#12626F;--p600:#177A84;--p300:#86CFC8;--p200:#BDE5E0;--p100:#DFF2EF;--p50:#F0F8F7;
+  --ground:#EEF3F5;--surface:#FFFFFF;--surface2:#F6F9FA;--line:#DCE5E9;
+  --ink:#0E2A33;--ink2:#46616C;--ink3:#5E7784;--on2:#C6DCE0;
+  --ok:#17704A;--okbg:#E3F4EC;--warn:#8A5A10;--warnbg:#FBF1DE;
+  --fd:Manrope,Inter,"Segoe UI",system-ui,sans-serif;
+  --fs:Inter,"Segoe UI",system-ui,sans-serif;
+  --fc:"Roboto Condensed","Arial Narrow",Arial,sans-serif;
+  --sh:0 1px 2px rgba(14,42,51,.05),0 12px 32px -16px rgba(14,42,51,.12);
+  container-type:inline-size;
+  display:block;max-width:1100px;margin:0 auto;padding:0;
+  background:var(--ground);border-radius:28px;
+  font-family:var(--fs);font-size:15px;line-height:24px;font-weight:400;color:var(--ink);text-align:left;
+  word-break:normal;overflow-wrap:normal;hyphens:manual;-webkit-hyphens:manual;
+}
+.cgl *,.cgl *::before,.cgl *::after{box-sizing:border-box}
+.cgl [hidden]{display:none}
+.cgl :focus-visible{outline:3px solid var(--p300);outline-offset:2px}
+.cgl svg{display:inline-block;flex:none;vertical-align:middle}
+.cgl a{color:var(--p700);text-decoration:none;background:none}
+.cgl h1,.cgl h2,.cgl h3,.cgl p{margin:0;padding:0;border:0;background:none;text-transform:none;text-shadow:none}
+.cgl button{margin:0;text-transform:none;text-shadow:none;-webkit-appearance:none;appearance:none}
+.cgl-in{padding:32px}
+
+/* ---------- навигация ---------- */
+.cgl-nav{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 20px}
+.cgl .cgl-tab{display:inline-flex;align-items:center;min-height:44px;padding:10px 22px;border-radius:999px;font:600 15px/20px var(--fs);color:var(--ink2);text-decoration:none;background:transparent}
+.cgl a.cgl-tab:hover{background:var(--p50);color:var(--ink2);text-decoration:none}
+.cgl .cgl-tab-on,.cgl .cgl-tab-on:hover{background:var(--p900);color:#FFFFFF}
+
+/* ---------- шапка-табло (единственная тёмная карточка) ---------- */
+.cgl-hero{position:relative;overflow:hidden;isolation:isolate;background:var(--p900);border-radius:28px;padding:48px;color:#FFFFFF}
+.cgl-glow{position:absolute;z-index:-1;top:-330px;right:-300px;width:720px;height:720px;border-radius:50%;background:radial-gradient(closest-side,rgba(34,148,154,.55),transparent);pointer-events:none}
+.cgl-tracks{position:absolute;z-index:-1;right:0;bottom:0;width:520px;height:230px;opacity:.14;pointer-events:none}
+.cgl-hero-row{display:flex;flex-wrap:wrap;gap:40px 48px;align-items:center}
+.cgl-hero-main{flex:1 1 420px;min-width:0}
+.cgl-hero-side{flex:0 1 380px;min-width:0}
+.cgl-tag{display:inline-block;padding:4px 10px;border:2px solid rgba(255,255,255,.85);border-radius:6px;font:700 14px/20px var(--fc);letter-spacing:.08em;text-transform:uppercase;color:#FFFFFF}
+.cgl .cgl-hero h1{margin:22px 0 16px;font:700 52px/58px var(--fd);letter-spacing:-.02em;color:#FFFFFF}
+.cgl .cgl-lead{max-width:560px;font:400 17px/27px var(--fs);color:var(--on2)}
+.cgl-actions{display:flex;flex-wrap:wrap;gap:12px;margin-top:28px}
+
+/* ---------- кнопки ---------- */
+.cgl .cgl-btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:44px;padding:10px 22px;border:1.5px solid transparent;border-radius:999px;font:600 15px/20px var(--fs);text-decoration:none;cursor:pointer;box-shadow:none}
+.cgl .cgl-btn-light{background:#FFFFFF;color:var(--p900)}
+.cgl .cgl-btn-light:hover{background:var(--p100);color:var(--p900);text-decoration:none}
+.cgl .cgl-btn-ghost{background:transparent;border-color:rgba(255,255,255,.4);color:#FFFFFF}
+.cgl .cgl-btn-ghost:hover{background:rgba(255,255,255,.08);border-color:rgba(255,255,255,.7);color:#FFFFFF;text-decoration:none}
+.cgl .cgl-btn-2{background:#FFFFFF;border-color:var(--line);color:var(--ink)}
+.cgl .cgl-btn-2:hover{border-color:var(--p300);background:#FFFFFF;color:var(--ink)}
+
+/* ---------- таймер ---------- */
+.cgl .cgl-cd-label{margin:0 0 12px;font:500 13px/20px var(--fs);color:var(--on2)}
+.cgl-cd{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
+.cgl-cd-cell{padding:14px 4px 12px;border:1px solid rgba(255,255,255,.14);border-radius:12px;background:rgba(255,255,255,.06);text-align:center;overflow:hidden}
+.cgl-cd-num{display:block;font:600 34px/36px var(--fd);font-variant-numeric:tabular-nums;color:#FFFFFF}
+.cgl-cd-cap{display:block;margin-top:6px;font:500 12px/16px var(--fs);color:var(--on2)}
+.cgl .cgl-cd-done{padding:20px;border:1px solid rgba(255,255,255,.14);border-radius:12px;background:rgba(255,255,255,.06);font:700 22px/30px var(--fd);color:#FFFFFF}
+.cgl-stats{display:flex;flex-wrap:wrap;gap:12px 28px;margin-top:24px;padding-top:20px;border-top:1px solid rgba(255,255,255,.14)}
+.cgl-stats b{display:block;font:700 28px/32px var(--fd);font-variant-numeric:tabular-nums;color:#FFFFFF}
+.cgl-stats span{display:block;font:400 12px/16px var(--fs);color:var(--on2)}
+
+/* ---------- три шага ---------- */
+.cgl .cgl-steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:20px 32px;margin:44px 0;padding:0;list-style:none}
+.cgl .cgl-steps li{display:flex;gap:14px;margin:0;padding:0;list-style:none}
+.cgl-step-n{flex:none;font:700 28px/32px var(--fd);font-variant-numeric:tabular-nums;color:var(--p700)}
+.cgl .cgl-steps h3{margin:5px 0 4px;font:600 15px/22px var(--fs);color:var(--ink)}
+.cgl .cgl-steps p{font:400 14px/22px var(--fs);color:var(--ink2)}
+
+/* ---------- карточки ---------- */
+.cgl-card{background:#FFFFFF;border-radius:20px;box-shadow:var(--sh);padding:24px}
+
+/* ---------- бюллетень ---------- */
+.cgl-ballot{margin-bottom:20px;scroll-margin-top:72px}
+.cgl-ballot-head{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:6px 24px;margin-bottom:16px}
+.cgl .cgl-ballot h2{font:700 22px/30px var(--fd);color:var(--ink)}
+.cgl .cgl-count{font:400 15px/24px var(--fs);color:var(--ink2)}
+.cgl-count b{font:700 22px/28px var(--fd);font-variant-numeric:tabular-nums;color:var(--ink)}
+.cgl-scale{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:4px}
+.cgl-seg{display:block;height:10px;border-radius:4px;background:var(--line);cursor:pointer}
+.cgl-seg.is-cur{background:var(--p200)}
+.cgl-seg.is-v{background:var(--p600)}
+.cgl-labels{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:0 4px;margin-top:4px}
+.cgl .cgl-sl{display:flex;align-items:flex-start;gap:4px;min-height:44px;padding:6px 2px 4px 0;border:0;border-radius:6px;background:transparent;font:500 12px/16px var(--fs);color:var(--ink3);text-align:left;cursor:pointer}
+.cgl .cgl-sl:hover{color:var(--ink)}
+.cgl .cgl-sl.is-on{color:var(--ink);font-weight:700}
+.cgl .cgl-sl svg{color:var(--ok);margin-top:1px}
+
+/* ---------- номинации ---------- */
+.cgl-noms{display:flex;flex-wrap:wrap;gap:20px;align-items:flex-start}
+.cgl-menu{flex:1 1 280px;max-width:320px;padding:20px 12px}
+.cgl .cgl-menu-tag{margin:0 12px 8px;font:700 13px/20px var(--fc);letter-spacing:.08em;text-transform:uppercase;color:var(--ink3)}
+.cgl .cgl-mi{display:flex;align-items:center;gap:12px;width:100%;min-height:44px;margin:0 0 2px;padding:10px 12px;border:0;border-radius:12px;background:transparent;font:400 14px/20px var(--fs);color:var(--ink);text-align:left;cursor:pointer}
+.cgl .cgl-mi:hover{background:var(--p50);color:var(--ink)}
+.cgl .cgl-mi[aria-selected="true"]{background:var(--p100);font-weight:600}
+.cgl-mi-n{flex:none;width:14px;font:700 13px/20px var(--fd);font-variant-numeric:tabular-nums;color:var(--ink3)}
+.cgl-mi[aria-selected="true"] .cgl-mi-n{color:var(--ink2)}
+.cgl-mi-t{flex:1 1 auto;min-width:0}
+.cgl-mi-c{flex:none;min-width:28px;padding:2px 6px;border-radius:8px;font:600 13px/16px var(--fd);font-variant-numeric:tabular-nums;color:var(--ink2);text-align:center}
+.cgl-mi-v{flex:none;display:inline-flex;align-items:center;gap:4px;padding:3px 8px;border-radius:8px;background:var(--okbg);font:600 12px/16px var(--fs);color:var(--ok)}
+.cgl-panels{flex:999 1 560px;min-width:0}
+.cgl-panel{padding:28px;scroll-margin-top:72px}
+.cgl .cgl-panel-meta{margin:0 0 6px;font:500 13px/20px var(--fs);color:var(--ink3)}
+.cgl .cgl-panel h2{margin:0 0 20px;font:700 26px/34px var(--fd);letter-spacing:-.01em;color:var(--ink)}
+
+/* стартовый лист */
+.cgl .cgl-list{margin:0 0 24px;padding:0;list-style:none}
+.cgl .cgl-row{position:relative;display:flex;align-items:flex-start;gap:16px;margin:0;padding:14px 0;border-top:1px solid var(--line);list-style:none}
+.cgl .cgl-row:last-child{border-bottom:1px solid var(--line)}
+.cgl-no{flex:none;margin-top:1px;padding:0 7px;border:1.5px solid var(--p900);border-radius:6px;font:700 14px/20px var(--fc);letter-spacing:.04em;font-variant-numeric:tabular-nums;color:var(--p900);white-space:nowrap}
+.cgl-row-b{flex:1 1 220px;min-width:0;display:flex;flex-direction:column}
+.cgl .cgl-pr{font:600 15px/22px var(--fs);color:var(--ink);text-decoration:none}
+.cgl a.cgl-pr::after{content:"";position:absolute;inset:0}
+.cgl a.cgl-pr:hover{color:var(--p700);text-decoration:underline}
+.cgl-dep{margin-top:2px;font:400 13px/20px var(--fs);color:var(--ink3)}
+.cgl-soon{flex:none;margin-top:1px;padding:3px 8px;border-radius:8px;background:var(--warnbg);font:600 12px/16px var(--fs);color:var(--warn);white-space:nowrap}
+
+/* блок «Ваш голос» */
+.cgl-vote{padding:20px;border-radius:16px;background:var(--surface2)}
+.cgl-vote-head{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:4px 16px;margin-bottom:14px}
+.cgl .cgl-vote h3{font:700 17px/24px var(--fd);color:var(--ink)}
+.cgl .cgl-vote-note{font:400 13px/20px var(--fs);color:var(--ink2)}
+.cgl .cgl-empty{font:400 14px/22px var(--fs);color:var(--ink2)}
+.cgl-pn{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px;margin-top:24px}
+
+/* ---------- нативный опрос внутри слота ---------- */
+.cgl-slot{font:400 15px/22px var(--fs);color:var(--ink)}
+.cgl .cgl-slot .poll,.cgl .cgl-slot form,.cgl .cgl-slot .conf-macro{margin:0;padding:0;border:0;background:none;box-shadow:none}
+.cgl .cgl-slot p{margin:0 0 10px;font:400 14px/22px var(--fs);color:var(--ink2)}
+.cgl .cgl-slot label{display:flex;align-items:center;gap:12px;width:100%;min-height:44px;margin:0 0 8px;padding:10px 14px;border:1.5px solid var(--line);border-radius:12px;background:#FFFFFF;font:400 15px/22px var(--fs);color:var(--ink);cursor:pointer}
+.cgl .cgl-slot label:hover{border-color:var(--p300)}
+.cgl .cgl-slot label:has(input:checked){border-color:var(--p700)}
+.cgl .cgl-slot input[type="radio"],.cgl .cgl-slot input[type="checkbox"]{flex:none;width:18px;height:18px;margin:0;accent-color:var(--p700)}
+.cgl .cgl-slot button,.cgl .cgl-slot input[type="button"],.cgl .cgl-slot .aui-button{display:inline-flex;align-items:center;justify-content:center;min-height:44px;margin:8px 8px 0 0;padding:10px 22px;border:1.5px solid var(--line);border-radius:999px;background:#FFFFFF;font:600 15px/20px var(--fs);color:var(--ink);text-decoration:none;cursor:pointer;box-shadow:none;height:auto}
+.cgl .cgl-slot button:hover,.cgl .cgl-slot input[type="button"]:hover,.cgl .cgl-slot .aui-button:hover{border-color:var(--p300);background:#FFFFFF;color:var(--ink)}
+.cgl .cgl-slot input[type="submit"],.cgl .cgl-slot button[type="submit"],.cgl .cgl-slot .aui-button-primary{border-color:var(--p900);background:var(--p900);color:#FFFFFF;box-shadow:0 8px 16px -8px rgba(11,58,71,.5)}
+.cgl .cgl-slot input[type="submit"]:hover,.cgl .cgl-slot button[type="submit"]:hover,.cgl .cgl-slot .aui-button-primary:hover{border-color:var(--p800);background:var(--p800);color:#FFFFFF}
+.cgl .cgl-slot table.poll-results{width:100%;margin:0 0 4px;border:0;border-collapse:separate;border-spacing:0 8px;background:none}
+.cgl .cgl-slot table.poll-results th,.cgl .cgl-slot table.poll-results td{padding:12px 14px;border:0;background:#FFFFFF;vertical-align:middle;text-align:left;font:400 14px/20px var(--fs);color:var(--ink)}
+.cgl .cgl-slot table.poll-results td:first-child,.cgl .cgl-slot table.poll-results th:first-child{border-radius:12px 0 0 12px}
+.cgl .cgl-slot table.poll-results td:last-child,.cgl .cgl-slot table.poll-results th:last-child{border-radius:0 12px 12px 0;width:1%;white-space:nowrap;text-align:right;font:700 15px/20px var(--fd);font-variant-numeric:tabular-nums}
+.cgl .cgl-slot table.poll-results td:only-child{border-radius:12px;width:auto;text-align:left}
+.cgl-slot .poll-option{display:block}
+.cgl-slot .poll-bar{display:block;height:8px;margin-top:8px;border-radius:999px;background:var(--p100);overflow:hidden}
+.cgl-slot .poll-bar>*{display:block;height:100%;border-radius:999px;background:var(--p600)}
+
+/* ---------- подвал ---------- */
+.cgl-foot{display:flex;flex-wrap:wrap;gap:4px 10px;margin-top:48px;padding-top:20px;border-top:1px solid var(--line);font:400 14px/22px var(--fs);color:var(--ink2)}
+
+/* ---------- анимации: только без reduced motion ---------- */
+@media (prefers-reduced-motion:no-preference){
+  .cgl .cgl-tab,.cgl .cgl-btn,.cgl .cgl-mi,.cgl .cgl-slot label,.cgl .cgl-slot button,.cgl .cgl-slot .aui-button{transition:background-color .15s,border-color .15s,color .15s}
+  .cgl-seg{transition:background-color .3s}
+  .cgl-cd-num.cgl-tick{animation:cgl-tick .3s ease-out}
+  .cgl-panel.cgl-fade{animation:cgl-fade .15s ease-out}
+}
+@keyframes cgl-tick{from{transform:translateY(4px);opacity:0}to{transform:none;opacity:1}}
+@keyframes cgl-fade{from{opacity:0}to{opacity:1}}
+
+/* ---------- узкий контейнер ---------- */
+@container (max-width:720px){
+  .cgl-in{padding:24px}
+  .cgl-hero{padding:32px 24px}
+  .cgl .cgl-hero h1{font-size:38px;line-height:44px}
+  .cgl-hero-main,.cgl-hero-side{flex:1 1 100%}
+  .cgl-menu{max-width:none}
+  .cgl-labels{grid-template-columns:repeat(3,minmax(0,1fr))}
+  .cgl-panel{padding:24px 20px}
+  .cgl .cgl-panel h2{font-size:22px;line-height:30px}
+  .cgl .cgl-row{flex-wrap:wrap}
+}
