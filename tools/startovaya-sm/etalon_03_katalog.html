@@ -1,0 +1,98 @@
+<!-- ============ 4. КАТАЛОГ — каждая группа в одну линию ============ -->
+<div><style>
+.lg-cat{--ink:#0E2A33;--ink2:#46616C;--p700:#12626F;
+  container-type:inline-size;box-sizing:border-box;margin:0;font-family:Inter,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;color:var(--ink)}
+.lg-cat *{box-sizing:border-box}
+.lg-cat h2.lg-cat__title{margin:0 0 18px !important;padding:0 !important;border:0;font-family:Manrope,Inter,-apple-system,"Segoe UI",Arial,sans-serif;font-size:28px;line-height:36px;font-weight:700;letter-spacing:-.01em;color:var(--ink) !important}
+.lg-cat .lg-cat__group+.lg-cat__group{margin-top:28px}
+.lg-cat h3.lg-cat__sub{display:flex;flex-wrap:wrap;align-items:baseline;gap:2px 10px;margin:0 0 12px !important;padding:0 !important;border:0;font-family:Manrope,Inter,-apple-system,"Segoe UI",Arial,sans-serif;font-size:18px;line-height:26px;font-weight:700;color:var(--ink) !important}
+.lg-cat h3.lg-cat__sub span{white-space:nowrap;font-family:Inter,-apple-system,"Segoe UI",Arial,sans-serif;font-size:13px;font-weight:400;color:var(--ink2)}
+.lg-cat .lg-cat__grid{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:14px}
+.lg-cat .lg-cat__tile--w{grid-column:span 2}
+/* плитка: градиент петроля/стали + блики + матовое стекло снизу */
+.lg-cat .lg-cat__tile{position:relative;isolation:isolate;overflow:hidden;display:flex;flex-direction:column;justify-content:space-between;gap:14px;min-width:0;height:148px;padding:16px;border-radius:20px;
+  color:#fff !important;text-decoration:none !important;background:linear-gradient(160deg,var(--c1) 0%,var(--c2) 55%,var(--c3) 100%);
+  box-shadow:0 1px 2px rgba(14,42,51,.06),0 14px 28px -14px var(--sh,rgba(11,58,71,.45));transition:transform .25s ease,box-shadow .25s ease}
+.lg-cat .lg-cat__tile::before{content:"";position:absolute;z-index:-2;inset:-20px;filter:blur(6px);
+  background:radial-gradient(circle at 92% 8%,rgba(255,255,255,.34) 0,transparent 34%),radial-gradient(circle at 6% 60%,var(--b1) 0,transparent 40%)}
+.lg-cat .lg-cat__glass{position:absolute;z-index:-1;inset:0;border-radius:inherit;border:1px solid rgba(255,255,255,.32);
+  background:linear-gradient(0deg,rgba(4,30,40,.42) 0%,rgba(4,30,40,.18) 45%,rgba(255,255,255,.06) 100%);
+  -webkit-backdrop-filter:blur(12px) saturate(140%);backdrop-filter:blur(12px) saturate(140%);box-shadow:inset 0 1px 0 rgba(255,255,255,.4),inset 0 0 24px rgba(255,255,255,.08);transition:border-color .25s ease}
+.lg-cat .lg-cat__tile:hover .lg-cat__glass{border-color:rgba(255,255,255,.7)}
+.lg-cat .lg-cat__tile:hover{transform:translateY(-3px);box-shadow:0 2px 4px rgba(14,42,51,.08),0 22px 40px -16px var(--sh,rgba(11,58,71,.55))}
+.lg-cat .lg-cat__tile:focus-visible{outline:3px solid var(--p700);outline-offset:3px}
+.lg-cat .lg-cat__top{display:flex;align-items:flex-start;justify-content:space-between;gap:8px}
+.lg-cat .lg-cat__ic{flex:0 0 auto;width:44px;height:44px;border-radius:14px;display:flex;align-items:center;justify-content:center;
+  background:rgba(255,255,255,.16);border:1px solid rgba(255,255,255,.38);box-shadow:inset 0 1px 0 rgba(255,255,255,.35)}
+.lg-cat .lg-cat__ar{flex:0 0 auto;opacity:.85;transition:transform .25s ease,opacity .25s ease}
+.lg-cat .lg-cat__tile:hover .lg-cat__ar{transform:translateX(3px);opacity:1}
+.lg-cat .lg-cat__name{display:block;font-family:Manrope,Inter,-apple-system,"Segoe UI",Arial,sans-serif;font-size:var(--fs,16px);line-height:1.2;font-weight:700;
+  word-break:normal;overflow-wrap:normal;hyphens:manual;text-wrap:balance;text-shadow:0 1px 2px rgba(0,0,0,.25)}
+.lg-cat .lg-cat__group--b .lg-cat__tile{--sh:rgba(8,12,18,.55)}
+@container (max-width:900px){.lg-cat .lg-cat__grid{grid-template-columns:repeat(3,minmax(0,1fr))}.lg-cat .lg-cat__tile{height:132px}}
+@container (max-width:520px){.lg-cat .lg-cat__grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.lg-cat .lg-cat__tile{height:124px;padding:14px}.lg-cat .lg-cat__ic{width:40px;height:40px}.lg-cat h2.lg-cat__title{font-size:24px;line-height:30px}}
+.lg-cat .lg-cat__tile--w .lg-cat__name{font-size:calc(var(--fs,16px) + 5px)}
+.lg-cat .lg-cat__note{display:block;margin-top:4px;font-size:13.5px;line-height:1.25;font-weight:500;opacity:.92;text-shadow:0 1px 2px rgba(0,0,0,.25)}
+/* плитка с вложенными ссылками: вся плитка ведёт на раздел, чипы — отдельные ссылки */
+.lg-cat a.lg-cat__main{position:static;color:inherit !important;text-decoration:none !important}
+.lg-cat a.lg-cat__main::after{content:"";position:absolute;inset:0;z-index:1;border-radius:inherit}
+.lg-cat a.lg-cat__main:focus-visible{outline:none}
+.lg-cat a.lg-cat__main:focus-visible::after{outline:3px solid var(--p700);outline-offset:3px}
+.lg-cat .lg-cat__subs{position:relative;z-index:2;display:flex;flex-wrap:wrap;justify-content:flex-end;gap:6px;min-width:0}
+.lg-cat a.lg-cat__chip{display:inline-block;padding:5px 11px;border-radius:999px;font-size:12.5px;font-weight:600;line-height:1.2;white-space:nowrap;color:#fff !important;text-decoration:none !important;
+  background:rgba(255,255,255,.16);border:1px solid rgba(255,255,255,.5);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);transition:background .2s ease,color .2s ease}
+.lg-cat a.lg-cat__chip:hover{background:#fff;color:#0B3A47 !important}
+.lg-cat a.lg-cat__chip:focus-visible{outline:3px solid #fff;outline-offset:2px}
+@container (max-width:520px){.lg-cat .lg-cat__subs{flex-direction:column;align-items:flex-end}}
+</style>
+<section class="lg-cat" id="lg-cat" aria-labelledby="lg-cat-t"><h2 class="lg-cat__title" id="lg-cat-t">Каталог практик</h2><div id="lg-cat-root"></div></section>
+<script>
+(function(){
+  // c1→c2→c3 — градиент плитки (ступени петроля Лагуны; вторая группа — сталь и нави из data-3/data-5), b1 — цвет блика
+  var K='https://kb.severstal.com/spaces/BSS/pages/';
+  // [название, иконка, c1, c2, c3, блик, ссылка, доп.: {w:широкая, note:подпись, subs:[[название, ссылка]]}]
+  var G=[{t:'Производство и проекты',k:'a',i:[
+      ['Бизнес-система СМ','project','#22949A','#12626F','#0B3A47','rgba(134,207,200,.6)',K+'444434433/%D0%91%D0%B8%D0%B7%D0%BD%D0%B5%D1%81-%D1%81%D0%B8%D1%81%D1%82%D0%B5%D0%BC%D0%B0.+%D0%A1%D0%B8%D0%BB%D0%BE%D0%B2%D1%8B%D0%B5+%D0%BC%D0%B0%D1%88%D0%B8%D0%BD%D1%8B',
+        {w:1,subs:[['Управление проектами',K+'259457050/%D0%91%D0%A1%D0%A1%D0%9C+%D0%A3%D0%BF%D1%80%D0%B0%D0%B2%D0%BB%D0%B5%D0%BD%D0%B8%D0%B5+%D0%BF%D1%80%D0%BE%D0%B5%D0%BA%D1%82%D0%B0%D0%BC%D0%B8'],['Устойчивость изменений',K+'373686311/%D0%91%D0%A1%D0%A1%D0%9C+%D0%A3%D1%81%D1%82%D0%BE%D0%B9%D1%87%D0%B8%D0%B2%D0%BE%D1%81%D1%82%D1%8C+%D0%B8%D0%B7%D0%BC%D0%B5%D0%BD%D0%B5%D0%BD%D0%B8%D0%B9']]}],
+      ['Производство','gear','#177A84','#0E4D5B','#062A33','rgba(77,179,176,.55)',K+'167117074/%D0%9F%D1%80%D0%BE%D0%B8%D0%B7%D0%B2%D0%BE%D0%B4%D1%81%D1%82%D0%B2%D0%BE.+%D0%A1%D0%B8%D0%BB%D0%BE%D0%B2%D1%8B%D0%B5+%D0%BC%D0%B0%D1%88%D0%B8%D0%BD%D1%8B'],
+      ['Инжиниринг','ruler','#4DB3B0','#177A84','#0E4D5B','rgba(189,229,224,.55)',K+'156860862/%D0%98%D0%BD%D0%B6%D0%B8%D0%BD%D0%B8%D1%80%D0%B8%D0%BD%D0%B3.+%D0%A1%D0%B8%D0%BB%D0%BE%D0%B2%D1%8B%D0%B5+%D0%BC%D0%B0%D1%88%D0%B8%D0%BD%D1%8B'],
+      ['Сбыт и сервис','handshake','#22949A','#0E4D5B','#0B3A47','rgba(134,207,200,.5)',K+'586875155/%D0%A1%D0%B1%D1%8B%D1%82+%D0%B8+%D1%81%D0%B5%D1%80%D0%B2%D0%B8%D1%81.+%D0%A1%D0%B8%D0%BB%D0%BE%D0%B2%D1%8B%D0%B5+%D0%BC%D0%B0%D1%88%D0%B8%D0%BD%D1%8B'],
+      ['Цифровой инструментарий','tools','#177A84','#12626F','#062A33','rgba(77,179,176,.55)',K+'575668888/%D0%98%D0%BD%D1%81%D1%82%D1%80%D1%83%D0%BC%D0%B5%D0%BD%D1%82%D0%B0%D1%80%D0%B8%D0%B9+%D1%86%D0%B5%D1%85%D0%B0']]},
+    {t:'Обеспечивающие функции',k:'b',i:[
+      ['IT','code','#3D6E86','#22303A','#0C1216','rgba(110,190,200,.42)',K+'186318879/IT+%D1%86%D0%B8%D1%84%D1%80%D0%BE%D0%B2%D0%B8%D0%B7%D0%B0%D1%86%D0%B8%D1%8F+%D0%B8+%D0%B0%D0%B2%D1%82%D0%BE%D0%BC%D0%B0%D1%82%D0%B8%D0%B7%D0%B0%D1%86%D0%B8%D1%8F.+%D0%A1%D0%B8%D0%BB%D0%BE%D0%B2%D1%8B%D0%B5+%D0%BC%D0%B0%D1%88%D0%B8%D0%BD%D1%8B',{w:1,note:'Цифровизация и автоматизация'}],
+      ['HR','people','#4E6B8C','#26313D','#0E1318','rgba(120,160,210,.5)',K+'168891558/HR.+%D0%A1%D0%B8%D0%BB%D0%BE%D0%B2%D1%8B%D0%B5+%D0%BC%D0%B0%D1%88%D0%B8%D0%BD%D1%8B'],
+      ['Охрана труда','shield','#56708F','#2A3340','#11161C','rgba(130,165,215,.48)',K+'520651883/%D0%9E%D1%85%D1%80%D0%B0%D0%BD%D0%B0+%D1%82%D1%80%D1%83%D0%B4%D0%B0.+%D0%A1%D0%B8%D0%BB%D0%BE%D0%B2%D1%8B%D0%B5+%D0%BC%D0%B0%D1%88%D0%B8%D0%BD%D1%8B'],
+      ['Внешние практики','globe','#5A6F9E','#262E44','#0E1220','rgba(140,160,230,.48)',K+'167117099/%D0%92%D0%BD%D0%B5%D1%88%D0%BD%D0%B8%D0%B5+%D0%BF%D1%80%D0%B0%D0%BA%D1%82%D0%B8%D0%BA%D0%B8.+%D0%A1%D0%B8%D0%BB%D0%BE%D0%B2%D1%8B%D0%B5+%D0%BC%D0%B0%D1%88%D0%B8%D0%BD%D1%8B'],
+      ['Закупки','cart','#46657F','#232C36','#0B0F13','rgba(110,170,210,.42)',K+'407241855/%D0%97%D0%B0%D0%BA%D1%83%D0%BF%D0%BA%D0%B8.+%D0%A1%D0%B8%D0%BB%D0%BE%D0%B2%D1%8B%D0%B5+%D0%BCa%D1%88%D0%B8%D0%BD%D1%8B']]}];
+  var I={project:'<rect x="3" y="4" width="18" height="16" rx="2"/><path d="M9 4v16M15 4v16"/><path d="M5.5 8h1.5M10.5 8h3M10.5 11h3M16.5 8h2"/>',
+    gear:'<circle cx="12" cy="12" r="3"/><circle cx="12" cy="12" r="6.5"/><path d="M12 2.5v3M12 18.5v3M2.5 12h3M18.5 12h3M5.3 5.3l2.1 2.1M16.6 16.6l2.1 2.1M5.3 18.7l2.1-2.1M16.6 7.4l2.1-2.1"/>',
+    ruler:'<path d="M4 20V5l13 15z"/><path d="M8 16v-4l4 4z"/>',gantt:'<path d="M3 4v16h18"/><rect x="6" y="6" width="7" height="3" rx="1"/><rect x="9" y="11" width="8" height="3" rx="1"/><rect x="13" y="16" width="6" height="2.6" rx="1"/>',
+    bolt:'<path d="M13 2L4 14h7l-1 8 9-12h-7z"/>',cart:'<circle cx="9" cy="20" r="1.4"/><circle cx="18" cy="20" r="1.4"/><path d="M2 3h3l2.7 12.4a1 1 0 0 0 1 .8h8.8a1 1 0 0 0 1-.8L20 7H6"/>',
+    code:'<rect x="3" y="4" width="18" height="13" rx="2"/><path d="M8 21h8M12 17v4"/><path d="M9.5 8.5L7 10.5l2.5 2M14.5 8.5l2.5 2-2.5 2"/>',shield:'<path d="M12 3l8 3v6c0 4.5-3.2 8-8 9-4.8-1-8-4.5-8-9V6z"/><path d="M9 12l2 2 4-4"/>',
+    cycle:'<path d="M20 12a8 8 0 0 0-13.7-5.6L4 8.5"/><path d="M4 4v4.5h4.5"/><path d="M4 12a8 8 0 0 0 13.7 5.6L20 15.5"/><path d="M20 20v-4.5h-4.5"/>',globe:'<circle cx="12" cy="12" r="9"/><path d="M3 12h18"/><path d="M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/>',
+    bulb:'<path d="M9 18h6M10 21h4"/><path d="M12 3a6 6 0 0 0-3.5 10.9c.6.5 1 1.2 1 2.1h5c0-.9.4-1.6 1-2.1A6 6 0 0 0 12 3z"/>',
+    handshake:'<path d="M3 12l4-4 4 2 4-2 6 5"/><path d="M3 12l6 6a2 2 0 0 0 3 0l1-1M12 17l2 2a2 2 0 0 0 3 0l4-4"/>',
+    people:'<circle cx="9" cy="8" r="3.2"/><path d="M3 20c0-3.5 2.7-6 6-6s6 2.5 6 6"/><circle cx="17" cy="9" r="2.4"/><path d="M16.5 14.2c2.6.2 4.5 2.2 4.5 5.8"/>',
+    tools:'<rect x="3" y="3" width="8" height="10" rx="1.5"/><rect x="13" y="3" width="8" height="6" rx="1.5"/><rect x="13" y="11" width="8" height="10" rx="1.5"/><rect x="3" y="15" width="8" height="6" rx="1.5"/>'};
+  function sv(p,w){return '<svg width="'+w+'" height="'+w+'" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">'+p+'</svg>';}
+  var AR=sv('<path d="M5 12h14"/><path d="M13 6l6 6-6 6"/>',22);
+  var root=document.getElementById('lg-cat-root');
+  root.innerHTML=G.map(function(g){
+    return '<div class="lg-cat__group lg-cat__group--'+g.k+'"><h3 class="lg-cat__sub">'+g.t+'<span>'+g.i.length+' разделов</span></h3><div class="lg-cat__grid">'+g.i.map(function(it){
+      var o=it[7]||{},cls='lg-cat__tile'+(o.w?' lg-cat__tile--w':''),st='style="--c1:'+it[2]+';--c2:'+it[3]+';--c3:'+it[4]+';--b1:'+it[5]+'"',gl='<span class="lg-cat__glass" aria-hidden="true"></span>';
+      var name='<span class="lg-cat__name">'+it[0]+'</span>'+(o.note?'<span class="lg-cat__note">'+o.note+'</span>':'');
+      if(o.subs){
+        var ch=o.subs.map(function(c){return '<a class="lg-cat__chip" href="'+c[1]+'" target="_blank" rel="noopener">'+c[0]+'</a>';}).join('');
+        return '<div class="'+cls+'" '+st+'>'+gl+'<span class="lg-cat__top"><span class="lg-cat__ic">'+sv(I[it[1]],24)+'</span><span class="lg-cat__subs">'+ch+'</span></span><a class="lg-cat__main" href="'+it[6]+'" target="_blank" rel="noopener">'+name+'</a></div>';}
+      return '<a class="'+cls+'" '+st+' href="'+it[6]+'" target="_blank" rel="noopener">'+gl+'<span class="lg-cat__top"><span class="lg-cat__ic">'+sv(I[it[1]],24)+'</span><span class="lg-cat__ar">'+AR+'</span></span><span>'+name+'</span></a>';}).join('')+'</div></div>';}).join('');
+  // одинаковый размер шрифта на всех плитках: самое длинное слово должно влезать (15–17 px)
+  function fit(){
+    var names=root.querySelectorAll('.lg-cat__tile:not(.lg-cat__tile--w) .lg-cat__name');if(!names.length)return;
+    var probe=document.createElement('span');probe.style.cssText='position:absolute;visibility:hidden;white-space:nowrap;font:inherit;font-weight:700';names[0].appendChild(probe);
+    var words=[];Array.prototype.forEach.call(names,function(n){n.firstChild.textContent.split(/\s+/).forEach(function(w){if(w)words.push(w);});});
+    var avail=Math.min.apply(null,Array.prototype.map.call(names,function(n){return n.clientWidth;}));
+    var fs=17;for(;fs>13;fs-=.5){probe.style.fontSize=fs+'px';var mx=0;words.forEach(function(w){probe.textContent=w;mx=Math.max(mx,probe.getBoundingClientRect().width);});if(mx<=avail-1)break;}
+    names[0].removeChild(probe);root.style.setProperty('--fs',fs+'px');}
+  fit();var lw=0;if(window.ResizeObserver)new ResizeObserver(function(){var w=Math.round(root.getBoundingClientRect().width);if(w!==lw){lw=w;fit();}}).observe(root);else window.addEventListener('resize',fit);
+})();
+</script></div>
