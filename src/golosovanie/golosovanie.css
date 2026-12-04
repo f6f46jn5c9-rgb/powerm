@@ -34,7 +34,7 @@
 
 /* ---------- шапка-табло (единственная тёмная карточка) ---------- */
 .cgl-hero{position:relative;overflow:hidden;isolation:isolate;background:var(--p900);border-radius:28px;padding:48px;color:#FFFFFF}
-.cgl-glow{position:absolute;z-index:-1;top:-330px;right:-300px;width:720px;height:720px;border-radius:50%;background:radial-gradient(closest-side,rgba(34,148,154,.55),transparent);pointer-events:none}
+.cgl-glow{position:absolute;z-index:-1;top:-400px;right:-360px;width:720px;height:720px;border-radius:50%;background:radial-gradient(closest-side,rgba(34,148,154,.55),transparent);pointer-events:none}
 .cgl-tracks{position:absolute;z-index:-1;right:0;bottom:0;width:520px;height:230px;opacity:.14;pointer-events:none}
 .cgl-hero-row{display:flex;flex-wrap:wrap;gap:40px 48px;align-items:center}
 .cgl-hero-main{flex:1 1 420px;min-width:0}

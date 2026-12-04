@@ -161,13 +161,25 @@ async function vote(page, k, idx) {
       }).length;
       const cells = [...document.querySelectorAll('.cgl-cd-cell')].map(c => Math.round(c.getBoundingClientRect().top));
       const small = [...root.querySelectorAll('a[href],button')].filter(e => !e.closest('[hidden]') && e.getBoundingClientRect().height < 44 && !e.classList.contains('cgl-pr')).map(e => e.textContent);
-      return {width: Math.round(rr.width), over, darks, cellsRow: new Set(cells).size === 1,
+      const g0 = document.querySelector('.cgl-glow').getBoundingClientRect(), cx = g0.left + g0.width / 2, cy = g0.top + g0.height / 2, R = g0.width / 2;
+      let glow = 0, glowCell = 0;
+      const at = e => { const r = e.getBoundingClientRect(); const x = Math.max(r.left, Math.min(cx, r.right)), y = Math.max(r.top, Math.min(cy, r.bottom));
+        return .55 * Math.max(0, 1 - Math.hypot(x - cx, y - cy) / R); };
+      root.querySelectorAll('.cgl-cd-cap').forEach(e => { glowCell = Math.max(glowCell, at(e)); });
+      root.querySelectorAll('.cgl-lead,.cgl-cd-label,.cgl-stats span').forEach(e => {
+        const r = e.getBoundingClientRect(); if (!r.width) return;
+        const x = Math.max(r.left, Math.min(cx, r.right)), y = Math.max(r.top, Math.min(cy, r.bottom));
+        glow = Math.max(glow, .55 * Math.max(0, 1 - Math.hypot(x - cx, y - cy) / R));
+      });
+      return {glow, glowCell, width: Math.round(rr.width), over, darks, cellsRow: new Set(cells).size === 1,
         heroStack: box('.cgl-hero-side').top > box('.cgl-hero-main').bottom - 1,
         menuAbove: box('.cgl-menu').bottom <= box('.cgl-panels').top + 1, small};
     });
     ok(g.width === w, `ширина блока ${g.width}`);
     ok(g.over.length === 0, 'ничего не вылезает за край' + (g.over.length ? ': ' + g.over.slice(0, 5).join(', ') : ''));
     ok(g.darks === 1, 'одна тёмная карточка (шапка)');
+    ok(g.glowCell <= .30, `свечение под подписями в ячейках таймера ${(g.glowCell * 100).toFixed(0)}% ≤ 30%`);
+    ok(g.glow <= .45, `свечение под светлым текстом ${(g.glow * 100).toFixed(0)}% ≤ 45%`);
     ok(g.cellsRow, 'таймер: 4 ячейки в ряд');
     ok(g.small.length === 0, 'интерактивные элементы ≥ 44 px' + (g.small.length ? ': ' + g.small.join(', ') : ''));
     if (w === 640) { ok(g.heroStack, 'шапка в столбик'); ok(g.menuAbove, 'меню номинаций над контентом'); }
