@@ -19,7 +19,7 @@ import sys
 R = pathlib.Path(__file__).resolve().parent.parent
 OUT = R / 'startovaya-sm-final'
 ET = R / 'tools/startovaya-sm'
-FILES = ['01_shapka', '02_knopki', '03_katalog', '04_novye-praktiki', '05_kuratory']
+FILES = ['01_shapka', '02_knopki', '03_katalog', '04_novye-praktiki', '04b_novye-praktiki-metki', '05_kuratory']
 LIMIT = 38 * 1024
 ALLOWED = ('kb.severstal.com', 'allforms.severstal.com')
 # Ссылки, которых нет в эталоне 6.4 (там демо и href="#"), но которые по заданию 3.4 берутся из текущего макроса.
@@ -78,7 +78,10 @@ def main():
         if re.search(r'background-clip:\s*text|text-fill-color', t):
             rep['gradient_text'].append(n)
         # ссылки: дословно как в эталоне
-        e = (ET / f'etalon_{n}.html').read_text('utf-8')
+        if not (ET / f'etalon_{n}.html').exists():  # 04b — вариант вне эталона: ссылка только «Все практики →» из текущего макроса
+            e = ''
+        else:
+            e = (ET / f'etalon_{n}.html').read_text('utf-8')
         got, want = set(URL.findall(t)) | set(re.findall(r"mailto:[^\"']+", t)), set(URL.findall(e)) | set(re.findall(r"mailto:[^\"']+", e))
         # каталог: ссылки собираются из K + путь — сравниваем пути
         got |= {'K+' + p for p in re.findall(r"K\+'([^']+)'", t)}

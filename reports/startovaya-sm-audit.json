@@ -3,7 +3,8 @@
   "01_shapka": 27963,
   "02_knopki": 6353,
   "03_katalog": 14217,
-  "04_novye-praktiki": 15406,
+  "04_novye-praktiki": 15465,
+  "04b_novye-praktiki-metki": 12514,
   "05_kuratory": 16736
  },
  "external_urls": [],
@@ -222,6 +223,11 @@
    "extra": []
   },
   "04_novye-praktiki": {
+   "count": 0,
+   "missing": [],
+   "extra": []
+  },
+  "04b_novye-praktiki-metki": {
    "count": 0,
    "missing": [],
    "extra": []

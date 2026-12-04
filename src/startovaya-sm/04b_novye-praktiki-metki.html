@@ -1,0 +1,104 @@
+<!--
+НОВЫЕ ПРАКТИКИ — ВАРИАНТ ДЛЯ НАТИВНОГО МАКРОСА «СОДЕРЖИМОЕ ПО МЕТКАМ»
+Этот HTML-макрос ставится РЯДОМ с нативным макросом «Содержимое по меткам» (сразу после него или сразу перед ним).
+Скрипт находит ближайший такой макрос на странице, переносит его список в оформленную карточку, а сам нативный список прячет.
+Какие практики показывать, сколько и в каком порядке — настраивается в самом нативном макросе
+(метка, «Максимум результатов», сортировка «по дате создания», «в обратном порядке»).
+Если скрипт не сработает, остаётся обычный нативный список — страница не ломается.
+Настройки — в CONFIG в начале скрипта:
+  LIMIT — сколько строк показывать (0 — все, сколько отдал нативный макрос);
+  ALL_PRACTICES_URL — куда ведёт «Все практики →»;
+  SHOW_DIAGNOSTICS — true: под заголовком видно, нашёлся ли нативный макрос и сколько в нём строк.
+-->
+<style>
+%%NEW_STYLE%%
+.lg-new ul.lg-new__list.lg-new__list--odd>li:nth-last-child(2){border-bottom:1px solid var(--line)}
+</style>
+<section class="lg-new lg-new--cbl" aria-labelledby="lg-new-cbl-t">
+<div class="lg-new__head"><h2 class="lg-new__title" id="lg-new-cbl-t">Новые опубликованные практики</h2><a class="lg-new__all" href="#" hidden>Все практики →</a></div>
+<p class="lg-new__diag" hidden></p>
+<div class="lg-new__card"><ul class="lg-new__list"><li class="lg-new__sk" aria-hidden="true"><i></i><i></i></li><li class="lg-new__sk" aria-hidden="true"><i></i><i></i></li></ul></div></section>
+<script>
+(function () {
+  // ===== НАСТРОЙКИ (правьте только значения) =====
+  var CONFIG = {
+    LIMIT: 0,                         // сколько строк показывать (0 — все из нативного макроса)
+    ALL_PRACTICES_URL: 'https://kb.severstal.com/spaces/BSS/pages/161546386/%D0%A1%D0%9C', // куда ведёт «Все практики →»
+    SHOW_DIAGNOSTICS: false           // true — показать под заголовком, что нашлось
+  };
+  // ===== конец настроек =====
+  var AR = '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12h14"/><path d="M13 6l6 6-6 6"/></svg>';
+  function esc(s) { return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); }
+  function q(root, sel) { return root.querySelector(sel); }
+
+  // ближайший нативный список «Содержимое по меткам»: сначала последний ПЕРЕД блоком, иначе первый ПОСЛЕ
+  function nearestNative(sec) {
+    var all = document.querySelectorAll('ul.content-by-label'), before = null, after = null;
+    for (var i = 0; i < all.length; i++) {
+      if (all[i].getAttribute('data-lg-used')) continue;
+      if (sec.compareDocumentPosition(all[i]) & Node.DOCUMENT_POSITION_PRECEDING) before = all[i];
+      else if (!after) after = all[i];
+    }
+    return before || after;
+  }
+
+  // строки нативного списка: заголовок и ссылка страницы (ссылки на метки пропускаем)
+  function readItems(ul) {
+    var out = [];
+    Array.prototype.forEach.call(ul.children, function (li) {
+      if (li.tagName !== 'LI') return;
+      var a = q(li, '.details > a[href]') || Array.prototype.filter.call(li.querySelectorAll('a[href]'), function (x) {
+        return !x.closest('.label-details') && !/\/label\//.test(x.getAttribute('href')) && x.textContent.trim();
+      })[0];
+      if (a && a.textContent.trim()) out.push({ title: a.textContent.trim(), url: a.getAttribute('href') });
+    });
+    return out;
+  }
+
+  function run(sec) {
+    var list = q(sec, '.lg-new__list'), all = q(sec, '.lg-new__all'), diag = q(sec, '.lg-new__diag');
+    if (!list || !all) return true;
+    if (CONFIG.ALL_PRACTICES_URL) { all.href = CONFIG.ALL_PRACTICES_URL; all.hidden = false; }
+    var ul = nearestNative(sec);
+    if (!ul) return false;                                   // ещё не на странице — попробуем позже
+    ul.setAttribute('data-lg-used', '1');
+    var items = readItems(ul);
+    if (CONFIG.LIMIT > 0) items = items.slice(0, CONFIG.LIMIT);
+    if (CONFIG.SHOW_DIAGNOSTICS && diag) { diag.textContent = 'Диагностика: нативный макрос «Содержимое по меткам» найден, строк: ' + items.length + '.'; diag.hidden = false; }
+    if (!items.length) { placeholder(sec); return true; }    // пустой нативный макрос — показываем заглушку
+    list.className = 'lg-new__list' + (items.length % 2 ? ' lg-new__list--odd' : '');
+    list.innerHTML = items.map(function (it, i) {
+      return '<li><a class="lg-new__row" href="' + esc(it.url) + '"><span class="lg-new__num" aria-hidden="true">' + (i + 1) + '</span>' +
+        '<span class="lg-new__b"><span class="lg-new__n">' + esc(it.title) + '</span></span><span class="lg-new__ar">' + AR + '</span></a></li>';
+    }).join('');
+    // прячем нативный список (и его обёртку макроса, если в ней больше ничего нет)
+    var box = ul.parentElement;
+    (box && box.children.length === 1 && /conf-macro|content-by-label/.test(box.className) ? box : ul).style.display = 'none';
+    return true;
+  }
+
+  function placeholder(sec) {
+    var list = q(sec, '.lg-new__list');
+    list.className = 'lg-new__list';
+    list.innerHTML = '<li class="lg-new__empty"><div><div class="lg-new__et">Новые практики появятся здесь</div>' +
+      '<div class="lg-new__ex">Весь накопленный опыт коллег — в разделе «Все практики».</div></div>' +
+      (CONFIG.ALL_PRACTICES_URL ? '<a class="lg-new__btn" href="' + esc(CONFIG.ALL_PRACTICES_URL) + '">Все практики →</a>' : '') + '</li>';
+  }
+
+  function all(final) {
+    var secs = document.querySelectorAll('section.lg-new--cbl:not([data-lg-done])');
+    Array.prototype.forEach.call(secs, function (sec) {
+      try {
+        if (run(sec) || final) sec.setAttribute('data-lg-done', '1');
+        if (final && q(sec, '.lg-new__sk')) {
+          if (CONFIG.SHOW_DIAGNOSTICS) { var d = q(sec, '.lg-new__diag'); d.textContent = 'Диагностика: рядом нет нативного макроса «Содержимое по меткам».'; d.hidden = false; }
+          placeholder(sec);
+        }
+      } catch (e) { console.warn('[SM] Новые практики (метки): ' + e.message); sec.setAttribute('data-lg-done', '1'); placeholder(sec); }
+    });
+  }
+  all(false);
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', function () { all(false); });
+  window.addEventListener('load', function () { all(false); setTimeout(function () { all(true); }, 1500); });
+})();
+</script>

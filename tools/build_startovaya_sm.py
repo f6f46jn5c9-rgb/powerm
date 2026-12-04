@@ -21,7 +21,7 @@ R = pathlib.Path(__file__).resolve().parent.parent
 SRC = R / 'src/startovaya-sm'
 OUT = R / 'startovaya-sm-final'
 LIMIT = 38 * 1024
-FILES = ['01_shapka', '02_knopki', '03_katalog', '04_novye-praktiki', '05_kuratory']
+FILES = ['01_shapka', '02_knopki', '03_katalog', '04_novye-praktiki', '04b_novye-praktiki-metki', '05_kuratory']
 
 # Подгонка строки шапки под высоту букв логотипа (единицы cqi). Замер — tools/check_startovaya_sm.js.
 HERO = {'TXT_H': '4.17', 'TITLE_FS': '2.75', 'SUB_FS': '1.5'}
@@ -99,11 +99,41 @@ body{margin:0;background:#fff;font-family:Inter,Arial,sans-serif}
 '''
 
 
+# Нативный макрос «Содержимое по меткам» (разметка Confluence DC) — только для превью варианта 04b.
+CBL_TITLES = ['Применение приспособления для безопасного выравнивания труб перед резкой',
+              'Предупреждение производственного травматизма на основе анализа опасных событий других предприятий',
+              'База знаний для дирекции закупок на платформе Confluence', 'Инструментарий цеха',
+              'Внедрение макроса «Сборщик данных» в Excel', 'Анализ TEEPa для отслеживания эффективности работы оборудования',
+              'Конструктор стандартов рабочих мест, надписей, табличек',
+              'RPA-автоматизация учета ТМЦ в SAP для модели закупочного самообслуживания (функция закупок)', 'Конструктор СОП',
+              'Эффективная переналадка: стандартизация для повышения точности и совместимости', 'Памятка мастера "Охрана труда"',
+              'Безопасность как культура, а не контроль', 'БССМ: Управление проектами', 'Сбыт и сервис: Орг. эффективность',
+              'Сбыт и сервис: Бюджеты']
+
+
+def metki_preview(macro):
+    """preview/metki.html: нативный макрос «Содержимое по меткам» + HTML-макрос 04b сразу после него."""
+    import html as H
+    lis = ''.join(f'<li><div><span class="icon aui-icon content-type-page" title="Страница">Страница:</span></div>'
+                  f'<div class="details"><a href="/pages/viewpage.action?pageId={1000 + i}">{H.escape(t)}</a>'
+                  f'<div class="label-details"><ul class="label-list"><li class="aui-label"><a class="aui-label-split-main" href="/label/BSS/силовые_машины" rel="tag">силовые_машины</a></li></ul></div></div></li>'
+                  for i, t in enumerate(CBL_TITLES))
+    native = f'<div class="conf-macro output-block" data-macro-name="contentbylabel"><ul class="content-by-label">{lis}</ul></div>'
+    page = ('<!DOCTYPE html><html lang="ru"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">'
+            '<title>Превью: новые практики из «Содержимого по меткам»</title><style>body{margin:0;background:#fff;font-family:Arial,sans-serif}'
+            '.pv-col{max-width:1100px;margin:0 auto;padding:24px 20px 64px}'
+            '.content-by-label{font-size:14px;color:#172b4d}.content-by-label .label-details{display:none}</style></head><body><main class="pv-col">\n'
+            + native + '\n' + macro + '</main></body></html>\n')
+    (OUT / 'preview/metki.html').write_text(page, 'utf-8')
+    print('preview/metki.html:', len(page.encode()), 'Б')
+
+
 def main():
     logo = (SRC / 'logo-white.b64').read_text().strip()
     p1 = (SRC / 'p1.datauri').read_text().strip()
     p2 = (SRC / 'p2.datauri').read_text().strip()
-    subs = dict(HERO, LOGO_W=logo, P1=p1, P2=p2, CHIP_C1=CHIP_C1, HERO_URL='')
+    new_style = re.search(r'<style>(.*?)</style>', (SRC / '04_novye-praktiki.html').read_text('utf-8'), re.S).group(1)
+    subs = dict(HERO, NEW_STYLE=new_style.replace('%%CHIP_C1%%', CHIP_C1), LOGO_W=logo, P1=p1, P2=p2, CHIP_C1=CHIP_C1, HERO_URL='')
     (OUT / 'preview').mkdir(parents=True, exist_ok=True)
     parts, bad = {}, False
     for n in FILES:
@@ -123,6 +153,7 @@ def main():
     html = PREVIEW_HEAD + '\n'.join(f'<div class="pv-m">\n{b}</div>' for b in body) + '\n</main></body></html>\n'
     (OUT / 'preview/index.html').write_text(html, 'utf-8')
     print('preview/index.html:', len(html.encode()), 'Б')
+    metki_preview(parts['04b_novye-praktiki-metki'])
     if bad:
         sys.exit(1)
 
