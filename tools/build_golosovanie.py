@@ -119,6 +119,15 @@ body{margin:0;background:#fff;font:14px/20px Arial,sans-serif;color:#172b4d}
 .wiki-content th,.wiki-content td{border:1px solid #c1c7d0;padding:7px 10px}
 .wiki-content button,.wiki-content input[type=submit]{font:14px Arial,sans-serif;padding:4px 10px;border-radius:3px;border:1px solid #c1c7d0;background:#f4f5f7}
 .wiki-content label{font-weight:bold;display:inline}
+.polls-macro{overflow-x:auto}
+.poll-results{min-width:640px;table-layout:fixed}
+.poll-results td{white-space:nowrap}
+.poll-option{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;height:16px;position:relative;z-index:1}
+.poll-bar{position:absolute;top:0;left:0;height:100%;opacity:.25}
+.bar-color-1{background:#d04437}.bar-color-2{background:#f6c342}.bar-color-3{background:#59afe1}.bar-color-4{background:#8eb021}.bar-color-5{background:#654982}
+.aui .radio{position:relative;padding-left:20px}
+.aui .radio input.radio{position:absolute;left:0;opacity:0}
+.aui-form-glyph{display:inline-block;width:14px;height:14px;border:1px solid #999;border-radius:50%}
 .pv-note{margin:24px auto 0;width:1100px;max-width:100%;font:13px Arial,sans-serif;color:#5e6c84}
 </style>
 </head>
@@ -149,7 +158,9 @@ __POLLS__
   for(var i=0;i<bs.length;i++)bs[i].addEventListener('click',function(){set(this.getAttribute('data-w'));});
   var m=/[?&]w=(\\d+)/.exec(location.search);if(m)set(m[1]);
 })();
-/* Фиктивные опросы: форма с радиокнопками и «Сохранить» -> table.poll-results + «Изменить голос».
+/* Фиктивные опросы в разметке плагина Polls for Confluence (Simplenia), как на kb.severstal.com:
+   form.poll-form > fieldset > div.radio (input + span.aui-form-glyph + label); щелчок по варианту сразу голосует ->
+   table.poll-results (thead с сортировкой) + p.poll-uservote с ссылкой «отменить» (a.reset-votes) -> снова форма.
    ?voted=1,6 — открыть страницу так, будто в этих номинациях голос уже отдан. */
 (function(){
   var DATA=__DATA__;
@@ -157,28 +168,24 @@ __POLLS__
   pre=pre?pre.split(',').map(Number):[];
   function esc(s){return String(s).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c];});}
   Array.prototype.forEach.call(document.querySelectorAll('div.poll[data-poll]'),function(poll){
-    var k=+poll.getAttribute('data-poll'),opts=DATA[k-1].opts,title=DATA[k-1].title;
-    var base=opts.map(function(_,i){return (i*7+k*5)%13+3;});
+    var k=+poll.getAttribute('data-poll'),opts=DATA[k-1].opts;
     var choice=pre.indexOf(k)>=0?0:-1;
     function form(){
-      poll.innerHTML='<form class="poll-form"><p class="poll-title">'+esc(title)+'</p>'+
-        opts.map(function(o,i){return '<label><input type="radio" name="poll-'+k+'" value="'+i+'"'+(i===choice?' checked':'')+'> '+esc(o)+'</label>';}).join('')+
-        '<input type="submit" class="aui-button" value="Сохранить"></form>';
-      poll.querySelector('form').addEventListener('submit',function(e){
-        e.preventDefault();
-        var r=poll.querySelector('input:checked');
-        if(!r){alert('Выберите вариант');return;}
-        choice=+r.value;results();
-      });
+      poll.innerHTML='<form action="#" method="post" class="aui poll-form" autocomplete="off"><input type="hidden" name="atl_token" value="x"><input type="hidden" name="pollGuid" value="g'+k+'"><fieldset class="group">'+
+        opts.map(function(o,i){var id='option-'+k+'-'+i;return '<div class="radio"><input class="radio" type="radio" id="'+id+'" name="optionGuid" value="'+i+'"><span class="aui-form-glyph"></span><label for="'+id+'">'+esc(o)+'</label></div>';}).join('')+
+        '</fieldset></form>';
+      poll.querySelector('fieldset').addEventListener('change',function(e){choice=+e.target.value;setTimeout(results,80);});
     }
     function results(){
-      var c=base.slice();c[choice]++;
-      var tot=c.reduce(function(a,b){return a+b;},0);
-      poll.innerHTML='<p class="poll-title">'+esc(title)+'</p><table class="poll-results"><tbody>'+
-        opts.map(function(o,i){var pc=Math.round(c[i]*100/tot);
-          return '<tr><td><div class="poll-option">'+esc(o)+'<div class="poll-bar"><span style="width:'+pc+'%"></span></div></div></td><td class="poll-percent">'+pc+'%</td></tr>';}).join('')+
-        '</tbody></table><p class="poll-total">Всего голосов: '+tot+'</p><button type="button" class="aui-button" data-change>Изменить голос</button>';
-      poll.querySelector('[data-change]').addEventListener('click',form);
+      var c=opts.map(function(_,i){return i===choice?1:0;});
+      var th='<th><div class="tablesorter-header-inner"><button class="headerButton"></button></div></th>';
+      poll.innerHTML='<table class="poll-results tablesorter tablesorter-default" role="grid"><thead><tr class="tablesorter-headerRow">'+th+th+
+        '<th><div class="tablesorter-header-inner"><button class="headerButton"></button><button id="sort-button" class="aui-button aui-button-subtle poll-sort-button"><div class="poll-sort-icon"></div></button></div></th></tr></thead><tbody>'+
+        opts.map(function(o,i){var pc=c[i]*100;
+          return '<tr role="row"><td class="poll-options"><div class="poll-bar bar-color-'+(i+1)+'" data-percentage="'+pc+'%" style="width: '+pc+'%;"></div><div class="poll-option" title="'+esc(o)+'">'+esc(o)+'</div></td>'+
+            '<td class="poll-percentages">'+pc+'%</td><td class="poll-votes">'+c[i]+'&nbsp;'+(c[i]===1?'голос':'голосов')+'</td></tr>';}).join('')+
+        '</tbody></table><p class="poll-uservote">Вы проголосовали за <em><strong>'+esc(opts[choice])+'</strong></em>, голос отдан вторник, 8 декабря 2026 г. (<a class="reset-votes" href="'+location.href.split('#')[0]+'#">отменить</a>)</p>';
+      poll.querySelector('.reset-votes').addEventListener('click',function(e){e.preventDefault();choice=-1;form();});
     }
     if(choice>=0)results();else form();
   });
@@ -216,7 +223,7 @@ def main():
         data.append({'title': nm['t'], 'opts': opts})
     assert n == 34, n
     polls = '\n<p>&nbsp;</p>\n'.join(
-        f'<div class="conf-macro output-block" data-macro-name="poll"><div class="poll" data-poll="{i}"></div></div>'
+        f'<div class="polls-macro polls-content adg choice-poll conf-macro output-block" data-poll-guid="g{i}" data-hasbody="false" data-macro-name="polls"><div class="poll" data-poll="{i}"></div></div>'
         for i in range(1, 7))
     # В предпросмотре вместо вложения Confluence — превью-фото рядом с index.html; ?nobg=1 — вложения нет (заглушка)
     pv_macro, k = re.subn(r"var src=id\?[^\n]*", "var src=/[?&]nobg/.test(location.search)?'chempionat-bg-missing.jpg':'chempionat-bg-preview.jpg';", macro)
