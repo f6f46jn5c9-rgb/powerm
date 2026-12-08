@@ -45,8 +45,8 @@ async function vote(page, k, idx) {
   ok(await count(page) === '0', 'бюллетень: 0 из 6');
   const nums = await page.$$eval('.cgl-no', e => e.map(x => x.textContent));
   ok(nums.length === 34 && nums[0] === '№ 01' && nums[33] === '№ 34', 'стартовые номера № 01–№ 34');
-  ok(await page.$$eval('.cgl-soon', e => e.length) === 1 && await page.$eval('#nom-2 .cgl-soon', e => e.closest('li').textContent.includes('Монитор проектов')), 'метка «Страница готовится» только у № 12 «Монитор проектов»');
-  ok(await page.$$eval('a.cgl-pr', e => ['601391260','602538058','598705720'].every(id => e.some(a => a.href.endsWith('pageId=' + id)))), 'новые ссылки № 13, № 14, № 28 на месте');
+  ok(await page.$$eval('.cgl-soon', e => e.length) === 0 && await page.$$eval('a.cgl-pr', e => e.length) === 34, 'все 34 практики со ссылками, меток «Страница готовится» нет');
+  ok(await page.$$eval('a.cgl-pr', e => ['601391260','602538058','598705720','602538121'].every(id => e.some(a => a.href.endsWith('pageId=' + id)))), 'новые ссылки № 12, № 13, № 14, № 28 на месте');
   ok(await page.$$eval('a.cgl-pr', e => e.every(a => a.target === '_blank' && a.rel === 'noopener' && a.href.startsWith('https://kb.severstal.com/pages/viewpage.action?pageId='))), 'ссылки практик: короткие, target=_blank, rel=noopener');
 
   console.log('Вкладки: мышь и клавиатура');
