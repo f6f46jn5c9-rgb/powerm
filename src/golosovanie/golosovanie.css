@@ -15,14 +15,14 @@
   display:block;max-width:1100px;margin:0 auto;padding:0;
   background:var(--ground);border-radius:28px;
   font-family:var(--fs);font-size:15px;line-height:24px;font-weight:400;color:var(--ink);text-align:left;
-  word-break:normal;overflow-wrap:normal;hyphens:manual;-webkit-hyphens:manual;
+  word-break:normal;overflow-wrap:normal;hyphens:manual;
 }
 .cgl *,.cgl *::before,.cgl *::after{box-sizing:border-box}
 .cgl.cgl [hidden]{display:none}
 .cgl :focus-visible{outline:3px solid var(--p300);outline-offset:2px}
 .cgl svg{display:inline-block;flex:none;vertical-align:middle}
 .cgl a{color:var(--p700);text-decoration:none;background:none}
-.cgl h1,.cgl h2,.cgl h3,.cgl p{margin:0;padding:0;border:0;background:none;text-transform:none;text-shadow:none}
+.cgl :is(h1,h2,h3,p){margin:0;padding:0;border:0;background:none;text-transform:none;text-shadow:none}
 .cgl button{margin:0;text-transform:none;text-shadow:none;-webkit-appearance:none;appearance:none}
 .cgl-in{padding:32px}
 
@@ -130,9 +130,9 @@
 /* Разметка — плагин Polls for Confluence (Simplenia): .polls-macro > .poll > form.poll-form (div.radio: input + label)
    или table.poll-results (thead с сортировкой; td.poll-options: .poll-bar + .poll-option; td.poll-percentages; td.poll-votes) + p.poll-uservote */
 .cgl-slot{font:400 15px/22px var(--fs);color:var(--ink)}
-.cgl .cgl-slot .polls-macro,.cgl .cgl-slot .poll,.cgl .cgl-slot form,.cgl .cgl-slot fieldset{display:block;width:auto;min-width:0;max-width:100%;height:auto;margin:0;padding:0;border:0;background:none;box-shadow:none;overflow:visible}
+.cgl .cgl-slot :is(.polls-macro,.poll,form,fieldset){display:block;width:auto;min-width:0;max-width:100%;height:auto;margin:0;padding:0;border:0;background:none;box-shadow:none;overflow:visible}
 .cgl .cgl-slot p{margin:12px 0 0;font:400 14px/22px var(--fs);color:var(--ink2);text-align:left}
-.cgl .cgl-slot p em,.cgl .cgl-slot p strong{color:var(--ink)}
+.cgl .cgl-slot p :is(em,strong){color:var(--ink)}
 .cgl .cgl-slot a{color:var(--p700);text-decoration:underline}
 .cgl .cgl-slot div.radio{position:relative;display:flex;align-items:center;float:none;width:auto;min-height:44px;margin:0 0 8px;padding:0;border:1.5px solid var(--line);border-radius:12px;background:#FFFFFF}
 .cgl .cgl-slot div.radio:hover{border-color:var(--p300)}
@@ -156,7 +156,7 @@
 
 /* ---------- анимации: только без reduced motion ---------- */
 @media (prefers-reduced-motion:no-preference){
-  .cgl .cgl-tab,.cgl .cgl-btn,.cgl .cgl-mi,.cgl .cgl-slot div.radio{transition:background-color .15s,border-color .15s,color .15s}
+  .cgl :is(.cgl-tab,.cgl-btn,.cgl-mi,.cgl-slot div.radio){transition:background-color .15s,border-color .15s,color .15s}
   .cgl-seg{transition:background-color .3s}
   .cgl .cgl-bg-img{transition:opacity .4s ease-out}
   .cgl-panel.cgl-fade{animation:cgl-fade .15s ease-out}

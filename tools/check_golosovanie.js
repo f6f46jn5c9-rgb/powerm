@@ -93,16 +93,15 @@ async function vote(page, k, idx) {
   const segs = await page.$$eval('.cgl-seg', e => e.map(x => x.className));
   ok(segs[0].includes('is-v') && segs[5].includes('is-v') && segs.filter(c => c.includes('is-v')).length === 2, 'сегменты 1 и 6 заполнены');
   ok(await page.$eval('.cgl-seg.is-v', e => getComputedStyle(e).backgroundColor) === 'rgb(23, 122, 132)', 'цвет заполненного сегмента #177A84');
-  // переголосование
+  // переголосования нет: ссылка плагина «отменить» убирается вместе со скобками
   await page.click('#cgl-tab-1');
-  await page.click('.cgl-slot[data-slot="1"] .reset-votes');
-  await page.waitForTimeout(150);
-  ok(await count(page) === '1', '«отменить» → форма снова активна → номинация без отметки, «1 из 6»');
-  ok(!(await page.url()).endsWith('#') && (await active(page)) === 'nom-1|cgl-tab-1', 'щелчок по «отменить» не сбивает открытую номинацию');
+  const uv = await page.evaluate(() => [...document.querySelectorAll('.cgl-slot .poll-uservote')].map(p => p.textContent.replace(/\s+/g, ' ').trim()));
+  ok(await page.$$eval('.cgl .reset-votes', e => e.length) === 0, 'ссылки «отменить» на странице нет');
+  ok(uv.length === 2 && uv.every(t => /^Вы проголосовали за .+, голос отдан .+ г\.$/.test(t) && !/[()]/.test(t)), 'подпись «Вы проголосовали за …» без пустых скобок: ' + uv[0]);
+  ok(await count(page) === '2', 'после уборки ссылки — по-прежнему «2 из 6»');
   ok(await page.$eval('#nom-1 .cgl-slot', s => s.closest('.cgl-panel').id) === 'nom-1', 'опрос остался в своём слоте');
-  await page.locator('.cgl-slot[data-slot="1"] .radio label').nth(4).click();
-  await page.waitForTimeout(250);
-  ok(await count(page) === '2', 'после переголосования снова «2 из 6»');
+  ok(await page.$eval('#nom-1 .cgl-vote-note', e => e.textContent) === 'Один голос · изменить нельзя · до [ДАТА]', 'подпись блока: «изменить нельзя»');
+  ok(await page.$eval('.cgl-steps li:nth-child(3)', e => /Выбирайте внимательно/.test(e.textContent) && !/можно изменить/.test(e.textContent)), 'шаг 03 без обещания переголосовать');
   const pr = await page.evaluate(() => {
     const slot = document.querySelector('.cgl-slot[data-slot="1"]'), sr = slot.getBoundingClientRect();
     const bars = [...slot.querySelectorAll('.poll-bar')], opt = [...slot.querySelectorAll('.poll-option')];

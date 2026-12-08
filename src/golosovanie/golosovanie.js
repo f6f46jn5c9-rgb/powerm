@@ -7,16 +7,17 @@ var DEADLINE='2026-12-18T18:00:00+03:00';
 var DEADLINE_LABEL='[ДАТА]';
 // Подпись даты подведения итогов (подвал).
 var RESULTS_LABEL='[ДАТА ИТОГОВ]';
-// Фон шапки: имя файла-вложения страницы голосования (Вложения → Прикрепить файл).
+// Фон шапки: имя файла-вложения страницы голосования.
 var BG_FILE='chempionat-bg.jpg';
-// Размытая заглушка, пока фото грузится или если вложения нет (не менять).
+// Заглушка, пока фото нет (не менять).
 var BG_LQIP='data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/2wBDAA4KCw0LCQ4NDA0QDw4RFiQXFhQUFiwgIRokNC43NjMuMjI6QVNGOj1OPjIySGJJTlZYXV5dOEVmbWVabFNbXVn/2wBDAQ8QEBYTFioXFypZOzI7WVlZWVlZWVlZWVlZWVlZWVlZWVlZWVlZWVlZWVlZWVlZWVlZWVlZWVlZWVlZWVlZWVn/wAARCAAkAEADASIAAhEBAxEB/8QAGwAAAgMBAQEAAAAAAAAAAAAAAAMBAgUEBgf/xAAjEAACAgICAQQDAAAAAAAAAAABAgADBBESITEFIlFhQWJx/8QAFwEBAQEBAAAAAAAAAAAAAAAAAAECA//EABgRAQEBAQEAAAAAAAAAAAAAAAABERIC/9oADAMBAAIRAxEAPwD53xhxlhJm3PVOMnjLywEYnRXGHGPCwKiXE6ICwKTqsqCBdHexuLIjDokKdS4qsI2FOprKMFgvD2n9oxktI41OhX6kwvpiaYeQZIablWLY/ttqB+5y341NLHasT9S4z1GcHl692WKo/JnQlaHwmv7O3DxlrsFpTxBbEep0BaEIHajuZBbc9HddiuStjEg+dCcBx8Ovk22f4AhJWOXO/MuLHUjTEQhMu1NGZeOhY2owZNrLotsQhKzZCHtcN0xjEzL1GhYdQhBkByLC3ZkW32fMIQmR/9k=';
 // Ссылка на страницу-хаб «О чемпионате».
 var HUB_URL='#';
 // Селекторы нативного опроса Confluence. Их сверяют на странице-копии (см. README).
 var POLL_SEL='div.poll';              // корень опроса
-var VOTED_SEL='table.poll-results';   // таблица результатов: появляется после голоса
-var FORM_SEL='input[type="radio"],input[type="checkbox"]'; // активная форма голосования
+var VOTED_SEL='table.poll-results';   // результаты (после голоса)
+var FORM_SEL='input[type="radio"]';  // форма голосования
+var RESET_SEL='a.reset-votes';       // «отменить» скрывается
 var KB='https://kb.severstal.com/pages/viewpage.action?pageId=';
 /* Номинации и практики: [название, подразделение, ссылка].
    Ссылка — pageId (только цифры) или полный адрес страницы.
@@ -120,7 +121,7 @@ NOMS.forEach(function(nm,i){
   ph+='<section class="cgl-card cgl-panel" role="tabpanel" id="nom-'+k+'" aria-labelledby="cgl-tab-'+k+'" hidden>'+
     '<p class="cgl-panel-meta">Номинация '+k+' из '+N+' · '+c+' '+pl(c,PR)+'</p><h2>'+esc(nm.t)+'</h2>'+
     '<ol class="cgl-list">'+rows+'</ol>'+
-    '<div class="cgl-vote"><div class="cgl-vote-head"><h3>Ваш голос в номинации</h3><p class="cgl-vote-note">Один голос · можно переголосовать до '+esc(DEADLINE_LABEL)+'</p></div>'+
+    '<div class="cgl-vote"><div class="cgl-vote-head"><h3>Ваш голос в номинации</h3><p class="cgl-vote-note">Один голос · изменить нельзя · до '+esc(DEADLINE_LABEL)+'</p></div>'+
     '<div class="cgl-slot" data-slot="'+k+'"></div><p class="cgl-empty">Опрос появится здесь после публикации страницы</p></div>'+
     '<div class="cgl-pn"><button type="button" class="cgl-btn cgl-btn-2" data-go="-1">'+arrow(-1)+'Предыдущая</button>'+
     '<button type="button" class="cgl-btn cgl-btn-2" data-go="1">Следующая номинация'+arrow(1)+'</button></div></section>';
@@ -145,6 +146,12 @@ function isVoted(slot){
   return !qa(FORM_SEL,slot).some(function(e){return !e.disabled&&shown(e,slot);});
 }
 function refresh(){
+  qa(RESET_SEL,panelsEl).forEach(function(a){
+    var p=a.previousSibling,n=a.nextSibling;
+    if(p&&p.nodeType===3)p.nodeValue=p.nodeValue.replace(/\s*\(\s*$/,'');
+    if(n&&n.nodeType===3)n.nodeValue=n.nodeValue.replace(/^\s*\)/,'');
+    a.parentNode.removeChild(a);
+  });
   voted=slots.map(isVoted);
   var n=voted.filter(Boolean).length;
   q('[data-cgl-n]').textContent=n;
