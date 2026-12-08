@@ -65,7 +65,7 @@ for m in macros:
     ok(lq < 1024, f'заглушка BG_LQIP {lq} Б (< 1 КБ); фото в макрос не встроено')
     css = re.search(r'<style>(.*?)</style>', t, re.S).group(1)
     sels = re.findall(r'(?:^|})([^{}@]+)\{', css)
-    glob = [s for s in sels for x in s.split(',') if x.strip() and not x.strip().startswith('.cgl') and not re.match(r'^(from|to|[\d.]+%)$', x.strip())]
+    glob = [s for s in sels for x in re.split(r',(?![^()]*\))', s) if x.strip() and not x.strip().startswith('.cgl') and not re.match(r'^(from|to|[\d.]+%)$', x.strip())]
     ok(not glob, 'все селекторы под .cgl' + (f': {glob[:3]}' if glob else ''))
     ok(t.count('class="cgl-hero"') == 1, 'одна тёмная карточка (.cgl-hero)')
 
