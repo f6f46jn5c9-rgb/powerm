@@ -9,8 +9,8 @@ const URL = 'file://' + path.resolve(__dirname, '../chempionat-golosovanie-final
   await p.goto(URL + '?w=1100');
   for (const k of [1, 6]) {
     await p.click(`#cgl-tab-${k}`);
-    await p.locator(`.cgl-slot[data-slot="${k}"] label`).nth(k === 1 ? 2 : 0).click();
-    await p.click(`.cgl-slot[data-slot="${k}"] input[type=submit]`);
+    await p.locator(`.cgl-slot[data-slot="${k}"] .radio label`).nth(k === 1 ? 2 : 0).click();
+    await p.waitForTimeout(200);
   }
   await p.click('#cgl-tab-1');
   await p.evaluate(() => document.activeElement.blur());

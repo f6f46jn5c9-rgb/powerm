@@ -27,9 +27,8 @@ const count = p => p.$eval('[data-cgl-n]', e => e.textContent);
 async function vote(page, k, idx) {
   await page.click(`#cgl-tab-${k}`);
   const slot = `.cgl-slot[data-slot="${k}"]`;
-  await page.locator(`${slot} label`).nth(idx).click();
-  await page.click(`${slot} input[type=submit]`);
-  await page.waitForTimeout(150);
+  await page.locator(`${slot} .radio label`).nth(idx).click();
+  await page.waitForTimeout(250);
 }
 
 (async () => {
@@ -70,6 +69,20 @@ async function vote(page, k, idx) {
   await page.click('.cgl-seg[data-k="5"]');
   ok((await active(page)) === 'nom-5|cgl-tab-5', 'клик по сегменту шкалы открывает номинацию');
 
+  console.log('Вид формы опроса');
+  await page.click('#cgl-tab-2');
+  const fv = await page.evaluate(() => {
+    const slot = document.querySelector('.cgl-slot[data-slot="2"]');
+    const r = slot.querySelector('div.radio'), inp = r.querySelector('input'), lab = r.querySelector('label');
+    const cs = getComputedStyle(r), ci = getComputedStyle(inp);
+    return {h: r.getBoundingClientRect().height, border: cs.borderTopColor, radius: cs.borderTopLeftRadius, inpOpacity: ci.opacity,
+      inpInside: inp.getBoundingClientRect().left > r.getBoundingClientRect().left, glyph: getComputedStyle(slot.querySelector('.aui-form-glyph')).display,
+      labelFill: lab.getBoundingClientRect().right > r.getBoundingClientRect().right - 20};
+  });
+  ok(fv.h >= 44 && fv.border === 'rgb(220, 229, 233)' && fv.radius === '12px', 'вариант — строка 44+ px, рамка #DCE5E9, скругление 12');
+  ok(fv.inpOpacity === '1' && fv.inpInside && fv.glyph === 'none', 'кружок выбора виден внутри строки');
+  ok(fv.labelFill, 'подпись занимает всю строку (щелчок в любом месте строки)');
+
   console.log('Голосование и бюллетень');
   await vote(page, 1, 2);
   await vote(page, 6, 0);
@@ -82,16 +95,33 @@ async function vote(page, k, idx) {
   ok(await page.$eval('.cgl-seg.is-v', e => getComputedStyle(e).backgroundColor) === 'rgb(23, 122, 132)', 'цвет заполненного сегмента #177A84');
   // переголосование
   await page.click('#cgl-tab-1');
-  await page.click('.cgl-slot[data-slot="1"] [data-change]');
+  await page.click('.cgl-slot[data-slot="1"] .reset-votes');
   await page.waitForTimeout(150);
-  ok(await count(page) === '1', 'во время переголосования форма активна → номинация временно без отметки');
+  ok(await count(page) === '1', '«отменить» → форма снова активна → номинация без отметки, «1 из 6»');
+  ok(!(await page.url()).endsWith('#') && (await active(page)) === 'nom-1|cgl-tab-1', 'щелчок по «отменить» не сбивает открытую номинацию');
   ok(await page.$eval('#nom-1 .cgl-slot', s => s.closest('.cgl-panel').id) === 'nom-1', 'опрос остался в своём слоте');
-  await page.locator('.cgl-slot[data-slot="1"] label').nth(4).click();
-  await page.click('.cgl-slot[data-slot="1"] input[type=submit]');
-  await page.waitForTimeout(150);
+  await page.locator('.cgl-slot[data-slot="1"] .radio label').nth(4).click();
+  await page.waitForTimeout(250);
   ok(await count(page) === '2', 'после переголосования снова «2 из 6»');
-  ok(await page.$$eval('.cgl-slot[data-slot="1"] table.poll-results .poll-bar > span', e => e.length) === 8, 'результаты оформлены полосами');
-  ok(await page.$eval('.cgl-slot .poll-bar > span', e => getComputedStyle(e).backgroundColor) === 'rgb(23, 122, 132)', 'полоса результата #177A84');
+  const pr = await page.evaluate(() => {
+    const slot = document.querySelector('.cgl-slot[data-slot="1"]'), sr = slot.getBoundingClientRect();
+    const bars = [...slot.querySelectorAll('.poll-bar')], opt = [...slot.querySelectorAll('.poll-option')];
+    const td = slot.querySelector('td.poll-options'), tw = td.clientWidth - 28;
+    const full = bars.find(b => b.dataset.percentage === '100%');
+    return {n: bars.length, color: getComputedStyle(full).backgroundColor, fullW: Math.round(full.getBoundingClientRect().width), tw: Math.round(tw),
+      clipped: opt.filter(o => o.scrollWidth > o.clientWidth + 1 || o.scrollHeight > o.clientHeight + 1).length,
+      wrapsInside: [...slot.querySelectorAll('*')].every(e => e.getBoundingClientRect().right <= sr.right + 0.5),
+      scroll: [...slot.querySelectorAll('*')].filter(e => e.scrollWidth > e.clientWidth + 1 && getComputedStyle(e).overflowX !== 'visible').length,
+      thead: getComputedStyle(slot.querySelector('thead')).display,
+      cols: [...slot.querySelector('tbody tr').children].map(c => c.className).join(' '),
+      radioVisible: null};
+  });
+  ok(pr.n === 8 && pr.color === 'rgb(23, 122, 132)', 'полосы результатов #177A84 (поверх цветов плагина)');
+  ok(Math.abs(pr.fullW - pr.tw) <= 1, `полоса 100% = ширине дорожки (${pr.fullW} / ${pr.tw})`);
+  ok(pr.clipped === 0, 'названия вариантов в результатах не обрезаются');
+  ok(pr.wrapsInside && pr.scroll === 0, 'нет горизонтальной прокрутки, всё внутри блока');
+  ok(pr.thead === 'none', 'строка сортировки скрыта');
+  ok(pr.cols === 'poll-options poll-percentages poll-votes', 'три колонки: вариант, проценты, голоса');
 
   console.log('Повторный запуск скрипта');
   await page.evaluate(() => {
