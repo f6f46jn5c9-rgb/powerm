@@ -241,7 +241,7 @@ async function vote(page, k, idx) {
         [...r.getClientRects()].forEach(b => { if (b.width > 1) out.push({sel, color, x: b.left - hr.left, y: b.top - hr.top, w: b.width, h: b.height}); });
       });
       add('.cgl-tag', '#FFFFFF'); add('.cgl-stats', '#D3E4E8'); add('.cgl-hero h1', '#FFFFFF'); add('.cgl-lead', '#D3E4E8');
-      add('.cgl-btn-ghost', '#FFFFFF'); add('.cgl-cd-label', '#D3E4E8'); add('.cgl-cd-num', '#FFFFFF'); add('.cgl-cd-cap', '#D3E4E8');
+      add('.cgl-cd-label', '#D3E4E8'); add('.cgl-cd-num', '#FFFFFF'); add('.cgl-cd-cap', '#D3E4E8');
       return out;
     });
     const p2 = await page.context().newPage();
