@@ -58,10 +58,9 @@
 /* ---------- таймер ---------- */
 .cgl .cgl-cd-label{margin:0 0 10px;font:400 13px/20px var(--fs);color:var(--hero2)}
 .cgl-cd{display:grid;grid-template-columns:repeat(3,84px);gap:8px}
-.cgl-cd-cell,.cgl .cgl-cd-done{padding:12px 6px 9px;border:1px solid rgba(255,255,255,.16);border-radius:12px;background:rgba(6,42,51,.5);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);text-align:center}
+.cgl-cd-cell{padding:12px 6px 9px;border:1px solid rgba(255,255,255,.16);border-radius:12px;background:rgba(6,42,51,.5);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);text-align:center}
 .cgl-cd-num{display:block;font:600 32px/34px var(--fd);font-variant-numeric:tabular-nums;color:#FFFFFF}
 .cgl-cd-cap{display:block;margin-top:2px;font:400 12px/16px var(--fs);color:var(--hero2)}
-.cgl .cgl-cd-done{display:inline-block;padding:14px 20px;font:700 22px/30px var(--fd);color:#FFFFFF}
 
 /* ---------- три шага ---------- */
 .cgl .cgl-steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:20px 32px;margin:44px 0;padding:0;list-style:none}
@@ -130,6 +129,7 @@
 /* Разметка — плагин Polls for Confluence (Simplenia): .polls-macro > .poll > form.poll-form (div.radio: input + label)
    или table.poll-results (thead с сортировкой; td.poll-options: .poll-bar + .poll-option; td.poll-percentages; td.poll-votes) + p.poll-uservote */
 .cgl-slot{font:400 15px/22px var(--fs);color:var(--ink)}
+.cgl-closed.cgl .cgl-slot form{display:none}
 .cgl .cgl-slot :is(.polls-macro,.poll,form,fieldset){display:block;width:auto;min-width:0;max-width:100%;height:auto;margin:0;padding:0;border:0;background:none;box-shadow:none;overflow:visible}
 .cgl .cgl-slot p{margin:12px 0 0;font:400 14px/22px var(--fs);color:var(--ink2);text-align:left}
 .cgl .cgl-slot p :is(em,strong){color:var(--ink)}
@@ -151,8 +151,6 @@
 .cgl .cgl-slot table.poll-results td.poll-percentages{width:1%;padding-left:8px;white-space:nowrap;text-align:right;font:700 15px/20px var(--fd);font-variant-numeric:tabular-nums}
 .cgl .cgl-slot table.poll-results td.poll-votes{width:1%;padding-left:8px;white-space:nowrap;text-align:right;font:400 13px/20px var(--fs);font-variant-numeric:tabular-nums;color:var(--ink2)}
 
-/* ---------- подвал ---------- */
-.cgl-foot{display:flex;flex-wrap:wrap;gap:4px 10px;margin-top:48px;padding-top:20px;border-top:1px solid var(--line);font:400 14px/22px var(--fs);color:var(--ink2)}
 
 /* ---------- анимации: только без reduced motion ---------- */
 @media (prefers-reduced-motion:no-preference){

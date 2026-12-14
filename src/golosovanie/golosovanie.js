@@ -1,12 +1,10 @@
 (function(){
 'use strict';
 /* ======================= НАСТРОЙКИ ======================= */
-// Срок окончания голосования. Временная дата — заменить, когда утвердят дату.
-var DEADLINE='2026-12-18T18:00:00+03:00';
-// Подпись даты окончания на странице — заменить, когда утвердят дату.
-var DEADLINE_LABEL='[ДАТА]';
-// Подпись даты подведения итогов (подвал).
-var RESULTS_LABEL='[ДАТА ИТОГОВ]';
+// Срок окончания голосования (московское время). После него формы опросов скрываются.
+var DEADLINE='2026-12-25T23:59:59+03:00';
+// Подпись даты окончания на странице.
+var DEADLINE_LABEL='25 декабря';
 // Фон шапки: имя файла-вложения страницы голосования.
 var BG_FILE='chempionat-bg.jpg';
 // Заглушка, пока фото нет (не менять).
@@ -88,7 +86,6 @@ var PR=['практика','практики','практик'];
 /* ---------- тексты из настроек ---------- */
 qa('[data-cgl-hub]').forEach(function(a){a.setAttribute('href',HUB_URL);});
 qa('[data-cgl-dl]').forEach(function(e){e.textContent=DEADLINE_LABEL;});
-qa('[data-cgl-res]').forEach(function(e){e.textContent=RESULTS_LABEL;});
 
 /* ---------- фон шапки: заглушка сразу, фото-вложение после загрузки ---------- */
 (function(){
@@ -252,13 +249,18 @@ select(0);
 if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',start);else start();
 
 /* ---------- обратный отсчёт: дни, часы, минуты; обновление раз в минуту, без анимации ---------- */
-var dl=Date.parse(DEADLINE),cd=q('[data-cgl-cd]'),done=q('[data-cgl-done]'),tt=0;
+var dl=Date.parse(DEADLINE),cd=q('[data-cgl-cd]'),tt=0;
 var nums=qa('.cgl-cd-num',cd),caps=qa('.cgl-cd-cap',cd);
 var F=[['день','дня','дней'],['час','часа','часов'],['минута','минуты','минут']];
 function tick(){
   clearTimeout(tt);
   var ms=dl-Date.now();
-  if(isNaN(dl)||ms<=0){cd.hidden=true;done.hidden=false;return;}
+  if(isNaN(dl)||ms<=0){
+    root.classList.add('cgl-closed');q('.cgl-hero-bot').hidden=true;
+    q('#cgl-h1').textContent='Голосование завершено';
+    qa('.cgl-vote-note').forEach(function(e){e.textContent='Голосование завершено';});
+    return;
+  }
   var m=Math.ceil(ms/60000),v=[Math.floor(m/1440),Math.floor(m%1440/60),m%60];
   v.forEach(function(x,i){
     var t=pad(x),c=pl(x,F[i]);
