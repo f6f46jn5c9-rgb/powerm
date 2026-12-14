@@ -50,7 +50,7 @@ for m in macros:
     print(f'Содержимое {m.name}')
     urls = re.findall(r'https?://[^\s\'"<>)]+', t)
     ext = [u for u in urls if not u.startswith(KB)]
-    ok(not ext, f'внешних URL нет (кроме ссылок на практики: {len([u for u in urls if u.startswith(KB)])}; HUB_URL = константа)' + (f': {ext}' if ext else ''))
+    ok(not ext, f'внешних URL нет (кроме ссылок на практики: {len([u for u in urls if u.startswith(KB)])})' + (f': {ext}' if ext else ''))
     emoji = re.findall('[\U0001F000-\U0001FAFF☀-➿⬀-⯿️]', t)
     ok(not emoji, 'эмодзи нет' + (f': {emoji}' if emoji else ''))
     for word, pat in [('localStorage/sessionStorage', r'localStorage|sessionStorage'), ('position:fixed', r'position:\s*fixed'),

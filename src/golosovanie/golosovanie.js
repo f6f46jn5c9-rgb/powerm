@@ -9,8 +9,6 @@ var DEADLINE_LABEL='25 декабря';
 var BG_FILE='chempionat-bg.jpg';
 // Заглушка, пока фото нет (не менять).
 var BG_LQIP='data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/2wBDAA4KCw0LCQ4NDA0QDw4RFiQXFhQUFiwgIRokNC43NjMuMjI6QVNGOj1OPjIySGJJTlZYXV5dOEVmbWVabFNbXVn/2wBDAQ8QEBYTFioXFypZOzI7WVlZWVlZWVlZWVlZWVlZWVlZWVlZWVlZWVlZWVlZWVlZWVlZWVlZWVlZWVlZWVlZWVn/wAARCAAkAEADASIAAhEBAxEB/8QAGwAAAgMBAQEAAAAAAAAAAAAAAAMBAgUEBgf/xAAjEAACAgICAQQDAAAAAAAAAAABAgADBBESITEFIlFhQWJx/8QAFwEBAQEBAAAAAAAAAAAAAAAAAAECA//EABgRAQEBAQEAAAAAAAAAAAAAAAABERIC/9oADAMBAAIRAxEAPwD53xhxlhJm3PVOMnjLywEYnRXGHGPCwKiXE6ICwKTqsqCBdHexuLIjDokKdS4qsI2FOprKMFgvD2n9oxktI41OhX6kwvpiaYeQZIablWLY/ttqB+5y341NLHasT9S4z1GcHl692WKo/JnQlaHwmv7O3DxlrsFpTxBbEep0BaEIHajuZBbc9HddiuStjEg+dCcBx8Ovk22f4AhJWOXO/MuLHUjTEQhMu1NGZeOhY2owZNrLotsQhKzZCHtcN0xjEzL1GhYdQhBkByLC3ZkW32fMIQmR/9k=';
-// Ссылка на страницу-хаб «О чемпионате».
-var HUB_URL='#';
 // Селекторы нативного опроса Confluence. Их сверяют на странице-копии (см. README).
 var POLL_SEL='div.poll';              // корень опроса
 var VOTED_SEL='table.poll-results';   // результаты (после голоса)
@@ -84,7 +82,6 @@ function arrow(d){return '<svg width="16" height="16" viewBox="0 0 16 16" fill="
 var PR=['практика','практики','практик'];
 
 /* ---------- тексты из настроек ---------- */
-qa('[data-cgl-hub]').forEach(function(a){a.setAttribute('href',HUB_URL);});
 qa('[data-cgl-dl]').forEach(function(e){e.textContent=DEADLINE_LABEL;});
 
 /* ---------- фон шапки: заглушка сразу, фото-вложение после загрузки ---------- */

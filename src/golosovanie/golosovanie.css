@@ -26,11 +26,6 @@
 .cgl button{margin:0;text-transform:none;text-shadow:none;-webkit-appearance:none;appearance:none}
 .cgl-in{padding:32px}
 
-/* ---------- навигация ---------- */
-.cgl-nav{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 20px}
-.cgl .cgl-tab{display:inline-flex;align-items:center;min-height:44px;padding:10px 22px;border-radius:999px;font:600 15px/20px var(--fs);color:var(--ink2);text-decoration:none;background:transparent}
-.cgl a.cgl-tab:hover{background:var(--p50);color:var(--ink2);text-decoration:none}
-.cgl .cgl-tab-on,.cgl .cgl-tab-on:hover{background:var(--p900);color:#FFFFFF}
 
 /* ---------- шапка: фото на весь баннер (единственная тёмная карточка) ---------- */
 .cgl-hero{position:relative;overflow:hidden;isolation:isolate;min-height:500px;display:flex;border-radius:28px;background:#041A1F;color:#FFFFFF}
@@ -50,8 +45,6 @@
 .cgl .cgl-btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:44px;padding:10px 22px;border:1.5px solid transparent;border-radius:999px;font:600 15px/20px var(--fs);text-decoration:none;cursor:pointer;box-shadow:none}
 .cgl .cgl-btn-light{background:#FFFFFF;color:var(--p900)}
 .cgl .cgl-btn-light:hover{background:var(--p100);color:var(--p900);text-decoration:none}
-.cgl .cgl-btn-ghost{background:rgba(6,42,51,.35);border-color:rgba(255,255,255,.45);color:#FFFFFF}
-.cgl .cgl-btn-ghost:hover{background:rgba(6,42,51,.6);border-color:rgba(255,255,255,.7);color:#FFFFFF;text-decoration:none}
 .cgl .cgl-btn-2{background:#FFFFFF;border-color:var(--line);color:var(--ink)}
 .cgl .cgl-btn-2:hover{border-color:var(--p300);background:#FFFFFF;color:var(--ink)}
 
@@ -154,7 +147,7 @@
 
 /* ---------- анимации: только без reduced motion ---------- */
 @media (prefers-reduced-motion:no-preference){
-  .cgl :is(.cgl-tab,.cgl-btn,.cgl-mi,.cgl-slot div.radio){transition:background-color .15s,border-color .15s,color .15s}
+  .cgl :is(.cgl-btn,.cgl-mi,.cgl-slot div.radio){transition:background-color .15s,border-color .15s,color .15s}
   .cgl-seg{transition:background-color .3s}
   .cgl .cgl-bg-img{transition:opacity .4s ease-out}
   .cgl-panel.cgl-fade{animation:cgl-fade .15s ease-out}
