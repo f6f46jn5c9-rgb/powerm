@@ -100,7 +100,7 @@ async function vote(page, k, idx) {
   ok(uv.length === 2 && uv.every(t => /^Вы проголосовали за .+, голос отдан .+ г\.$/.test(t) && !/[()]/.test(t)), 'подпись «Вы проголосовали за …» без пустых скобок: ' + uv[0]);
   ok(await count(page) === '2', 'после уборки ссылки — по-прежнему «2 из 6»');
   ok(await page.$eval('#nom-1 .cgl-slot', s => s.closest('.cgl-panel').id) === 'nom-1', 'опрос остался в своём слоте');
-  ok(await page.$eval('#nom-1 .cgl-vote-note', e => e.textContent) === 'Один голос · изменить нельзя · до [ДАТА]', 'подпись блока: «изменить нельзя»');
+  ok(await page.$eval('#nom-1 .cgl-vote-note', e => e.textContent) === 'Один голос · изменить нельзя · до 25 декабря', 'подпись блока: «изменить нельзя»');
   ok(await page.$eval('.cgl-steps li:nth-child(3)', e => /Выбирайте внимательно/.test(e.textContent) && !/можно изменить/.test(e.textContent)), 'шаг 03 без обещания переголосовать');
   const pr = await page.evaluate(() => {
     const slot = document.querySelector('.cgl-slot[data-slot="1"]'), sr = slot.getBoundingClientRect();
@@ -151,7 +151,7 @@ async function vote(page, k, idx) {
   await ctx.close();
 
   console.log('Таймер: раз в минуту');
-  ({page, ctx, errs} = await open(browser, '', {clock: new Date('2026-12-17T17:58:30+03:00')}));
+  ({page, ctx, errs} = await open(browser, '', {clock: new Date('2026-12-24T23:58:29+03:00')}));
   const m1 = await page.$$eval('.cgl-cd-num', e => e.map(x => x.textContent).join(':'));
   ok(m1 === '01:00:02', 'за 1 д 0 ч 1 мин 30 с показывает 01:00:02 (минуты округляются вверх): ' + m1);
   await page.clock.runFor(29000);
@@ -166,8 +166,17 @@ async function vote(page, k, idx) {
   await ctx.close();
 
   console.log('Окончание голосования');
-  ({page, ctx, errs} = await open(browser, '', {clock: new Date('2026-12-18T18:00:05+03:00')}));
-  ok(await page.$eval('[data-cgl-done]', e => !e.hidden && e.textContent === 'Голосование завершено') && await page.$eval('[data-cgl-cd]', e => e.hidden), 'после DEADLINE — «Голосование завершено»');
+  ({page, ctx, errs} = await open(browser, '?voted=1', {clock: new Date('2026-12-26T00:00:05+03:00')}));
+  const cl = await page.evaluate(() => ({h1: document.querySelector('#cgl-h1').textContent, bot: document.querySelector('.cgl-hero-bot').hidden,
+    forms: [...document.querySelectorAll('.cgl-slot form')].map(f => getComputedStyle(f).display), res: getComputedStyle(document.querySelector('.cgl-slot table.poll-results')).display,
+    note: document.querySelector('#nom-2 .cgl-vote-note').textContent}));
+  ok(cl.h1 === 'Голосование завершено' && cl.bot, 'после 25.12 23:59 — заголовок «Голосование завершено», таймер убран');
+  ok(cl.forms.length === 5 && cl.forms.every(d => d === 'none') && cl.res === 'table', 'варианты для выбора скрыты, результаты у проголосовавших видны');
+  ok(cl.note === 'Голосование завершено', 'подпись блока опроса: «Голосование завершено»');
+  await ctx.close();
+  ({page, ctx, errs} = await open(browser, '', {clock: new Date('2026-12-25T23:58:00+03:00')}));
+  ok(await page.$eval('#cgl-h1', e => e.textContent) === 'Голосование открыто' && await page.$$eval('.cgl-cd-num', e => e.map(x => x.textContent).join(':')) === '00:00:02', '25.12 в 23:58 голосование ещё открыто, осталось 2 минуты');
+  await ctx.close();
   await ctx.close();
 
   console.log('Reduced motion');
