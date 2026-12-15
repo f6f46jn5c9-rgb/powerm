@@ -101,6 +101,20 @@ async function vote(page, k, idx) {
   ok(await count(page) === '2', 'после уборки ссылки — по-прежнему «2 из 6»');
   ok(await page.$eval('#nom-1 .cgl-slot', s => s.closest('.cgl-panel').id) === 'nom-1', 'опрос остался в своём слоте');
   ok(await page.$eval('#nom-1 .cgl-vote-note', e => e.textContent) === 'Один голос · изменить нельзя · до 25 декабря', 'подпись блока: «изменить нельзя»');
+  const blk = await page.evaluate(() => {
+    const p1 = document.querySelector('#nom-1'), p2 = document.querySelector('#nom-2');
+    return {info: p1.querySelector('.cgl-info h3').textContent, infoP: p1.querySelector('.cgl-info .cgl-bh p').textContent,
+      listIn: !!p1.querySelector('.cgl-info .cgl-list'), slotOut: !p1.querySelector('.cgl-info .cgl-slot'),
+      open: document.querySelectorAll('a.cgl-pr ~ .cgl-open, .cgl-row-b:has(a.cgl-pr) + .cgl-open').length,
+      h1: p1.querySelector('.cgl-vote h3').textContent, v1: p1.querySelector('.cgl-vote').classList.contains('is-v'),
+      h2: p2.querySelector('.cgl-vote h3').textContent, v2: p2.querySelector('.cgl-vote').classList.contains('is-v'),
+      border: getComputedStyle(p2.querySelector('.cgl-vote')).borderTopColor, bg: getComputedStyle(p2.querySelector('.cgl-vote')).backgroundColor,
+      infoBg: getComputedStyle(p1.querySelector('.cgl-info')).backgroundColor};
+  });
+  ok(blk.info === 'Описания практик' && /Здесь голосовать нельзя/.test(blk.infoP) && blk.listIn && blk.slotOut, 'блок 1 «Описания практик»: список со ссылками, опроса внутри нет, «Здесь голосовать нельзя»');
+  ok(blk.open === 34, 'у каждой из 34 практик метка «Описание» со значком перехода');
+  ok(blk.h2 === 'Оставьте ваш голос здесь' && !blk.v2 && blk.border === 'rgb(23, 122, 132)' && blk.bg === 'rgb(240, 248, 247)' && blk.infoBg === 'rgba(0, 0, 0, 0)', 'блок 2 до голоса: «Оставьте ваш голос здесь», цветная рамка и фон (блок 1 без фона)');
+  ok(blk.h1 === 'Ваш голос учтён' && blk.v1, 'блок 2 после голоса: «Ваш голос учтён», зелёная отметка');
   ok(await page.$eval('.cgl-steps li:nth-child(3)', e => /Выбирайте внимательно/.test(e.textContent) && !/можно изменить/.test(e.textContent)), 'шаг 03 без обещания переголосовать');
   const pr = await page.evaluate(() => {
     const slot = document.querySelector('.cgl-slot[data-slot="1"]'), sr = slot.getBoundingClientRect();
@@ -169,7 +183,8 @@ async function vote(page, k, idx) {
   ({page, ctx, errs} = await open(browser, '?voted=1', {clock: new Date('2026-12-26T00:00:05+03:00')}));
   const cl = await page.evaluate(() => ({h1: document.querySelector('#cgl-h1').textContent, bot: document.querySelector('.cgl-hero-bot').hidden,
     forms: [...document.querySelectorAll('.cgl-slot form')].map(f => getComputedStyle(f).display), res: getComputedStyle(document.querySelector('.cgl-slot table.poll-results')).display,
-    note: document.querySelector('#nom-2 .cgl-vote-note').textContent}));
+    note: document.querySelector('#nom-2 .cgl-vote-note').textContent, vh: [...document.querySelectorAll('.cgl-vote h3')].map(e => e.textContent)}));
+  ok(cl.vh.length === 6 && cl.vh.every(t => t === 'Результаты голосования'), 'заголовок блока голосования после окончания: «Результаты голосования»');
   ok(cl.h1 === 'Голосование завершено' && cl.bot, 'после 25.12 23:59 — заголовок «Голосование завершено», таймер убран');
   ok(cl.forms.length === 5 && cl.forms.every(d => d === 'none') && cl.res === 'table', 'варианты для выбора скрыты, результаты у проголосовавших видны');
   ok(cl.note === 'Голосование завершено', 'подпись блока опроса: «Голосование завершено»');
