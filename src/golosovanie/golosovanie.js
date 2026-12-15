@@ -78,6 +78,7 @@ function pad(n){return n<10?'0'+n:String(n);}
 function pl(n,f){var a=n%10,b=n%100;return f[a===1&&b!==11?0:a>=2&&a<=4&&(b<12||b>14)?1:2];}
 function still(){return window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;}
 var ICON_OK='<svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M3 8.5l3.2 3.2L13 4.8"/></svg>';
+var ICON_EXT='<svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M9 3h4v4M13 3L7 9M11 9.5V13H3V5h3.5"/></svg>';
 function arrow(d){return '<svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="'+(d<0?'M13 8H3M7 4L3 8l4 4':'M3 8h10M9 4l4 4-4 4')+'"/></svg>';}
 var PR=['практика','практики','практик'];
 
@@ -110,12 +111,13 @@ NOMS.forEach(function(nm,i){
     var u=p[2]?(/^\d+$/.test(p[2])?KB+p[2]:p[2]):'';
     return '<li class="cgl-row"><span class="cgl-no">№ '+pad(num)+'</span><span class="cgl-row-b">'+
       (u?'<a class="cgl-pr" href="'+esc(u)+'" target="_blank" rel="noopener">'+esc(p[0])+'</a>':'<span class="cgl-pr">'+esc(p[0])+'</span>')+
-      '<span class="cgl-dep">'+esc(p[1])+'</span></span>'+(u?'':'<span class="cgl-soon">Страница готовится</span>')+'</li>';
+      '<span class="cgl-dep">'+esc(p[1])+'</span></span>'+(u?'<span class="cgl-open">Описание'+ICON_EXT+'</span>':'<span class="cgl-soon">Страница готовится</span>')+'</li>';
   }).join('');
   ph+='<section class="cgl-card cgl-panel" role="tabpanel" id="nom-'+k+'" aria-labelledby="cgl-tab-'+k+'" hidden>'+
     '<p class="cgl-panel-meta">Номинация '+k+' из '+N+' · '+c+' '+pl(c,PR)+'</p><h2>'+esc(nm.t)+'</h2>'+
-    '<ol class="cgl-list">'+rows+'</ol>'+
-    '<div class="cgl-vote"><div class="cgl-vote-head"><h3>Ваш голос в номинации</h3><p class="cgl-vote-note">Один голос · изменить нельзя · до '+esc(DEADLINE_LABEL)+'</p></div>'+
+    '<div class="cgl-info"><div class="cgl-bh"><span class="cgl-bn">1</span><div><h3>Описания практик</h3><p>Нажмите на название — страница практики откроется в новой вкладке. Здесь голосовать нельзя.</p></div></div>'+
+    '<ol class="cgl-list">'+rows+'</ol></div>'+
+    '<div class="cgl-vote"><div class="cgl-bh"><span class="cgl-bn">2</span><div><h3>Оставьте ваш голос здесь</h3><p class="cgl-vote-note">Один голос · изменить нельзя · до '+esc(DEADLINE_LABEL)+'</p></div></div>'+
     '<div class="cgl-slot" data-slot="'+k+'"></div><p class="cgl-empty">Опрос появится здесь после публикации страницы</p></div>'+
     '<div class="cgl-pn"><button type="button" class="cgl-btn cgl-btn-2" data-go="-1">'+arrow(-1)+'Предыдущая</button>'+
     '<button type="button" class="cgl-btn cgl-btn-2" data-go="1">Следующая номинация'+arrow(1)+'</button></div></section>';
@@ -160,6 +162,8 @@ function refresh(){
     labs[i].innerHTML=(v?ICON_OK:'')+'<span>'+esc(nm.s)+'</span>';
     labs[i].setAttribute('aria-label',nm.s+(v?': голос отдан':': голоса нет')+'. Открыть номинацию');
     var e=slots[i].nextElementSibling;if(e)e.hidden=!!slots[i].firstElementChild;
+    var vb=slots[i].parentNode;vb.classList.toggle('is-v',v);
+    vb.querySelector('h3').textContent=root.classList.contains('cgl-closed')?'Результаты голосования':v?'Ваш голос учтён':'Оставьте ваш голос здесь';
   });
 }
 var timer=0;
@@ -256,7 +260,7 @@ function tick(){
     root.classList.add('cgl-closed');q('.cgl-hero-bot').hidden=true;
     q('#cgl-h1').textContent='Голосование завершено';
     qa('.cgl-vote-note').forEach(function(e){e.textContent='Голосование завершено';});
-    return;
+    refresh();return;
   }
   var m=Math.ceil(ms/60000),v=[Math.floor(m/1440),Math.floor(m%1440/60),m%60];
   v.forEach(function(x,i){

@@ -86,6 +86,9 @@ pairs = [
     ('petrol-900 на белом (кнопка на шапке)', D, W), ('petrol-900 на petrol-100 (hover кнопки)', D, P100),
     ('success на success-bg', '#17704A', '#E3F4EC'), ('success на surface (галочка шкалы)', '#17704A', W),
     ('warning на warning-bg', '#8A5A10', '#FBF1DE'),
+    ('petrol-700 на petrol-50 (кнопка «Описание» при наведении, номер блока)', '#12626F', P50),
+    ('белый на petrol-700 (номер блока голосования)', W, '#12626F'), ('белый на success (номер блока после голоса)', W, '#17704A'),
+    ('ink на petrol-100 (вариант опроса при наведении)', '#0E2A33', P100),
 ]
 for name, fg, bg in pairs:
     r = ratio(fg, bg)
